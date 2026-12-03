@@ -1,0 +1,1971 @@
+%% ====================================================================
+%% API Gateway -- End-Semester Report (single-file version)
+%% Compile on Overleaf with pdfLaTeX (biber runs automatically).
+%% Recompile twice if references show "??".
+%% ====================================================================
+
+\begin{filecontents*}[overwrite]{references.bib}
+@techreport{rfc6585,
+  author      = {Nottingham, Mark and Fielding, Roy T.},
+  title       = {Additional {HTTP} Status Codes},
+  type        = {RFC},
+  number      = {6585},
+  institution = {Internet Engineering Task Force},
+  year        = {2012},
+  url         = {https://www.rfc-editor.org/rfc/rfc6585}
+}
+
+@techreport{rfc9110,
+  author      = {Fielding, Roy T. and Nottingham, Mark and Reschke, Julian},
+  title       = {{HTTP} Semantics},
+  type        = {RFC},
+  number      = {9110},
+  institution = {Internet Engineering Task Force},
+  year        = {2022},
+  url         = {https://www.rfc-editor.org/rfc/rfc9110}
+}
+
+@techreport{rfc7519,
+  author      = {Jones, Michael B. and Bradley, John and Sakimura, Nat},
+  title       = {{JSON} Web Token ({JWT})},
+  type        = {RFC},
+  number      = {7519},
+  institution = {Internet Engineering Task Force},
+  year        = {2015},
+  url         = {https://www.rfc-editor.org/rfc/rfc7519}
+}
+
+@inproceedings{bcrypt,
+  author    = {Provos, Niels and Mazi{\`e}res, David},
+  title     = {A Future-Adaptable Password Scheme},
+  booktitle = {Proceedings of the {USENIX} Annual Technical Conference, {FREENIX} Track},
+  year      = {1999},
+  pages     = {81--91}
+}
+
+@online{bucket4j,
+  author  = {{Bucket4j contributors}},
+  title   = {Bucket4j: {Java} Rate-Limiting Library Based on Token-Bucket Algorithm},
+  year    = {2025},
+  url     = {https://bucket4j.com/},
+  urldate = {2026-10-15}
+}
+
+@online{redis,
+  author  = {{Redis Ltd.}},
+  title   = {Redis Documentation: Scripting with {Lua} and Sorted Sets},
+  year    = {2025},
+  url     = {https://redis.io/docs/},
+  urldate = {2026-10-15}
+}
+
+@online{springboot,
+  author  = {{VMware Tanzu}},
+  title   = {Spring Boot Reference Documentation},
+  year    = {2026},
+  url     = {https://docs.spring.io/spring-boot/},
+  urldate = {2026-10-15}
+}
+
+@online{testcontainers,
+  author  = {{Testcontainers contributors}},
+  title   = {Testcontainers for {Java}},
+  year    = {2025},
+  url     = {https://java.testcontainers.org/},
+  urldate = {2026-10-15}
+}
+
+@online{owaspssrf,
+  author  = {{OWASP Foundation}},
+  title   = {Server-Side Request Forgery Prevention Cheat Sheet},
+  year    = {2024},
+  url     = {https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html},
+  urldate = {2026-10-15}
+}
+
+@online{kong,
+  author  = {{Kong Inc.}},
+  title   = {Kong Gateway Documentation},
+  year    = {2025},
+  url     = {https://docs.konghq.com/gateway/},
+  urldate = {2026-10-15}
+}
+
+@online{awsapigw,
+  author  = {{Amazon Web Services}},
+  title   = {Throttle Requests to Your {REST} {APIs} for Better Throughput in {API} Gateway},
+  year    = {2025},
+  url     = {https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-request-throttling.html},
+  urldate = {2026-10-15}
+}
+
+@article{turner1986,
+  author  = {Turner, Jonathan S.},
+  title   = {New Directions in Communications (or Which Way to the Information Age?)},
+  journal = {IEEE Communications Magazine},
+  volume  = {24},
+  number  = {10},
+  pages   = {8--15},
+  year    = {1986}
+}
+
+@book{kleppmann2017,
+  author    = {Kleppmann, Martin},
+  title     = {Designing Data-Intensive Applications},
+  publisher = {O'Reilly Media},
+  year      = {2017}
+}
+
+@book{richardson2018,
+  author    = {Richardson, Chris},
+  title     = {Microservices Patterns: With Examples in {Java}},
+  publisher = {Manning Publications},
+  year      = {2018}
+}
+
+@phdthesis{fielding2000,
+  author = {Fielding, Roy Thomas},
+  title  = {Architectural Styles and the Design of Network-based Software Architectures},
+  school = {University of California, Irvine},
+  year   = {2000}
+}
+
+@online{stripe2017,
+  author       = {Tarjan, Paul},
+  title        = {Scaling Your {API} with Rate Limiters},
+  organization = {Stripe},
+  year         = {2017},
+  url          = {https://stripe.com/blog/rate-limiters},
+  urldate      = {2026-12-04}
+}
+
+@online{nginxlimitreq,
+  author  = {{NGINX}},
+  title   = {Module ngx\_http\_limit\_req\_module},
+  year    = {2025},
+  url     = {https://nginx.org/en/docs/http/ngx_http_limit_req_module.html},
+  urldate = {2026-12-04}
+}
+
+@online{envoyrl,
+  author  = {{Envoy Project Authors}},
+  title   = {Envoy Proxy Documentation: Global Rate Limiting},
+  year    = {2025},
+  url     = {https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/other_features/global_rate_limiting},
+  urldate = {2026-12-04}
+}
+
+@online{cfheaders,
+  author  = {{Cloudflare, Inc.}},
+  title   = {Cloudflare {HTTP} Headers},
+  year    = {2025},
+  url     = {https://developers.cloudflare.com/fundamentals/reference/http-headers/},
+  urldate = {2026-12-04}
+}
+\end{filecontents*}
+
+\documentclass[11pt,a4paper,twoside,openany]{report}
+
+%% ---- Page layout (inlined from tietreport.cls) ----------------------
+\makeatletter
+\usepackage[a4paper,margin=1in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+% ---- Title-page fields ------------------------------------------------
+\newcommand{\@titlepageheader}{}
+\newcommand{\@projecttitle}{}
+\newcommand{\@projectsubtitle}{}
+\newcommand{\@titlepagesubtext}{}
+\newcommand{\@advisorname}{}
+\newcommand{\@titlepagefootertext}{}
+
+\newcommand{\TitlePageHeader}[1]{\renewcommand{\@titlepageheader}{#1}}
+\newcommand{\ProjectTitle}[1]{\renewcommand{\@projecttitle}{#1}}
+\newcommand{\ProjectSubTitle}[1]{\renewcommand{\@projectsubtitle}{#1}}
+\newcommand{\TitlePageSubText}[1]{\renewcommand{\@titlepagesubtext}{#1}}
+\newcommand{\AdvisorName}[1]{\renewcommand{\@advisorname}{#1}}
+\newcommand{\TitlePageFooterText}[1]{\renewcommand{\@titlepagefootertext}{#1}}
+
+% ---- Chapter headings: "Chapter N" and title right-aligned, then a rule
+\titleformat{\chapter}[display]
+  {\normalfont\bfseries\filleft}
+  {\Large\chaptertitlename\ \thechapter}
+  {0.4em}
+  {\Huge}
+  [\vspace{0.3em}\titlerule]
+\titlespacing*{\chapter}{0pt}{30pt}{22pt}
+
+% ---- Running headers: page number on the outside, course on every page
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE]{\thepage\quad\@titlepageheader}
+\fancyhead[RO]{\@titlepageheader\quad\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+% Chapter opening pages carry no header
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
+
+% ---- Title page -------------------------------------------------------
+\renewcommand{\maketitle}{%
+  \begin{titlepage}
+    \centering
+    \vspace*{2.2cm}
+    {\large\bfseries \@titlepageheader\par}
+    \vspace{2.4cm}
+    {\LARGE\bfseries \@projecttitle\par}
+    \vspace{0.25cm}
+    {\normalsize \@projectsubtitle\par}
+    \vspace{3.2cm}
+    {\Large\bfseries Submitted by:\par}
+    \vspace{0.3cm}
+    {\begin{tabular}{@{}l@{}}\@author\end{tabular}\par}
+    \if\relax\detokenize\expandafter{\@titlepagesubtext}\relax
+    \else
+      \vspace{0.4cm}{\@titlepagesubtext\par}%
+    \fi
+    \vspace{2.6cm}
+    {\Large\bfseries Submitted to:\par}
+    \vspace{0.3cm}
+    {\@advisorname\par}
+    \vfill
+    {\@titlepagefootertext\par}
+    \vspace*{1.6cm}
+  \end{titlepage}
+  \setcounter{page}{2}%
+}
+\makeatother
+%% ---------------------------------------------------------------------
+
+
+% Import images
+\usepackage{graphicx}
+
+% Mathematics, tables and captions
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage[font=small,labelfont=bf,labelsep=colon]{caption}
+\usepackage{enumitem}
+\setlist{itemsep=1pt, topsep=3pt}
+
+% Diagrams and charts
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,shapes.misc,calc,fit,backgrounds}
+
+% Code listings
+\usepackage{listings}
+
+% Number sections down to subsubsections (2.2.1.1)
+\setcounter{secnumdepth}{3}
+
+% ---- Colours --------------------------------------------------------
+\definecolor{accent}{HTML}{0F766E}
+\definecolor{accentfill}{HTML}{E0F0EE}
+\definecolor{codebg}{RGB}{248,248,250}
+\definecolor{codeframe}{RGB}{190,190,200}
+\definecolor{codekw}{RGB}{0,70,150}
+\definecolor{codecomment}{RGB}{100,110,120}
+\definecolor{codestring}{RGB}{160,40,40}
+
+% ---- Listings -------------------------------------------------------
+\lstdefinelanguage{LuaRedis}{
+  morekeywords={local,if,then,else,end,return,and,or,not},
+  sensitive=true,
+  morecomment=[l]{--},
+  morestring=[b]',
+  morestring=[b]"
+}
+
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  keywordstyle=\color{codekw}\bfseries,
+  commentstyle=\color{codecomment}\itshape,
+  stringstyle=\color{codestring},
+  backgroundcolor=\color{codebg},
+  rulecolor=\color{codeframe},
+  frame=single,
+  framesep=4pt,
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  numbers=left,
+  numberstyle=\tiny\color{codecomment},
+  xleftmargin=2.2em,
+  captionpos=b,
+  aboveskip=8pt,
+  belowskip=6pt
+}
+
+\lstdefinestyle{plainbox}{
+  basicstyle=\ttfamily\small,
+  backgroundcolor=\color{white},
+  rulecolor=\color{black!70},
+  numbers=none,
+  xleftmargin=0pt,
+  keywordstyle=,
+  commentstyle=,
+  stringstyle=
+}
+
+\lstdefinestyle{tree}{
+  style=plainbox,
+  basicstyle=\ttfamily\scriptsize
+}
+
+% ---- TikZ styles ----------------------------------------------------
+\tikzset{
+  >={Stealth[length=2mm]},
+  box/.style={draw=black!65, fill=black!4, rounded corners=1.5pt,
+              align=center, font=\small, inner sep=3pt},
+  flow/.style={box, text width=2.7cm, minimum height=1.3cm},
+  hl/.style={draw=accent, fill=accentfill},
+  arr/.style={->, semithick},
+  grp/.style={draw=black!25, rounded corners=4pt, inner sep=7pt},
+  grplabel/.style={font=\small\bfseries, text=black!55,
+                   anchor=south east, inner sep=2pt},
+  store/.style={draw=black!65, fill=black!10, cylinder,
+                shape border rotate=90, aspect=0.22, align=center,
+                font=\small, minimum width=2.5cm, minimum height=1.3cm},
+  lbl/.style={font=\scriptsize, fill=white, inner sep=1.5pt}
+}
+
+% Left-aligned flexible column for tabularx
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+% Screenshot with a framed placeholder when the image is not yet present
+\newcommand{\screenshot}[2]{%
+  \IfFileExists{#1}{\includegraphics[width=#2]{#1}}{%
+    \fbox{\parbox[c][4.2cm][c]{\dimexpr#2-2\fboxsep-2\fboxrule\relax}{%
+      \centering\footnotesize\ttfamily #1\\[3pt]
+      \normalfont(screenshot to be added)}}}}
+
+% Bibliography configuration
+\usepackage[
+  date=year,
+  style=alphabetic,
+  backend=biber,
+  sorting=nty,
+  maxnames=5,
+  minnames=3,
+  maxalphanames=4,
+  minalphanames=3,
+  backref=true,
+  doi=false,
+  isbn=false,
+  url=true,
+  eprint=false
+]{biblatex}
+\addbibresource{references.bib}
+
+%% ==================================================
+%% CUSTOMIZE THESE FIELDS FOR YOUR PROJECT
+%% ==================================================
+
+% Course/Lab header
+\TitlePageHeader{%
+  UCS503P - Software Engineering%
+}
+
+% Main project title
+\ProjectTitle{%
+  API Gateway%
+}
+
+% Subtitle or project description
+\ProjectSubTitle{%
+  A Self-Service Rate-Limiting Layer for Web APIs%
+}
+
+% Student information
+\author{%
+  1024030753\quad Sarthak Jagota \\
+  1024030755\quad Palak Mahajan \\
+  1024030758\quad Aayush Kumar Singh \\
+  1024030737\quad Dushyant Choudhary%
+}
+
+% Group number, degree, year, program (left empty, as in the EST format)
+\TitlePageSubText{}
+
+% Faculty advisor/guide name
+\AdvisorName{%
+  Dr. Paramveer Sidhu%
+}
+
+% Evaluation period and department info
+\TitlePageFooterText{{%
+    End-Semester Evaluation (EST) \\[0.15cm]
+    \large\bfseries Computer Science and Engineering
+    Department%
+  } \\[0.1cm]
+  Thapar Institute of Engineering and Technology,
+  Patiala%
+}
+
+%% ==================================================
+
+\begin{document}
+
+% Generate title page
+\maketitle
+
+% Table of contents (auto-generated from chapters)
+\tableofcontents
+
+% ===== CHAPTER 1: INTRODUCTION =====
+
+\chapter{Introduction}
+
+\section{Background and Context}
+
+Publishing a small web API has become cheap. Platform-as-a-service hosts,
+managed databases and metered third-party services allow a single
+developer to put an API on the internet in minutes. The same pricing model
+replaces a fixed monthly server bill with a metered, per-request charge,
+so an API that receives more traffic than expected fails in two ways at
+once: it slows down for every client, and it costs more to run. HTTP has no
+built-in notion of a per-client budget. The standard remedy is a
+rate-limiting reverse proxy that counts each client's requests and rejects
+the excess with HTTP~429 \emph{Too Many Requests}~\cite{rfc6585}.
+
+API Gateway provides this protection as a self-service layer. A developer
+registers an existing API, chooses a request budget and an algorithm, and
+receives a gateway URL and an API key; clients then call the gateway URL
+instead of the origin. The target API itself is not modified. The project
+addresses enforcement in front of an API; it does not transform requests,
+cache responses or manage billing.
+
+\subsection{Problem Statement}
+
+Given a registered origin API with a policy of $N$ requests per window of
+$W$ seconds, admit each client's request if and only if the client is
+within its budget, and reject it otherwise with HTTP~429 and an accurate
+\texttt{Retry-After} value~\cite{rfc9110}. The decision must remain correct
+when several gateway instances handle simultaneous requests from the same
+client, must add only bounded latency to the proxied path, and must have
+defined behaviour when the counter store is unavailable. Every outcome must
+be recorded so that traffic can be analysed without affecting response
+times.
+
+The arithmetic of the classic algorithms is well known. The engineering
+difficulty is \emph{correctness under concurrency and distribution}: a
+limiter that reads a counter, decides and then writes the counter back can
+admit the same remaining slot twice when two instances interleave. A
+limiter that is correct on one thread but over-admits under concurrent load
+provides no real protection.
+
+\subsection{Related Work}
+
+The token and leaky bucket algorithms originate in traffic shaping for
+communication networks~\cite{turner1986}. The API gateway pattern places a
+single entry point in front of back-end services to handle cross-cutting
+concerns such as authentication and rate limiting~\cite{richardson2018}.
+Production gateways implement rate limiting in several ways. NGINX limits
+request rates with a leaky-bucket method over a shared-memory zone on each
+server~\cite{nginxlimitreq}. Envoy delegates global limits to an external
+rate-limit service so that many proxies share one budget~\cite{envoyrl}.
+AWS API Gateway throttles requests with a token-bucket
+algorithm~\cite{awsapigw}, and Kong offers rate-limiting plugins backed by
+local, cluster or Redis storage~\cite{kong}. Stripe has described
+Redis-backed token-bucket limiters for its public API~\cite{stripe2017}.
+
+API Gateway is an engineering project, not a claim of a new rate-limiting
+algorithm. Its contribution is a small, self-service and deployable
+implementation of two standard algorithms with atomic shared state in
+Redis~\cite{redis,bucket4j}, explicit failure behaviour, protection against
+server-side request forgery~\cite{owaspssrf} and measured evaluation. No
+numerical comparison with commercial gateways is claimed, because
+deployment scale, features and cost models differ.
+
+\section{Project Objectives}
+
+\begin{enumerate}
+  \item Build a reverse proxy that forwards requests from a gateway URL to a
+    registered origin, relays the response unchanged, and rejects requests
+    over budget with HTTP~429 and \texttt{Retry-After}.
+  \item Implement token bucket and sliding window as selectable per-API
+    policies, with all counter state held in Redis.
+  \item Achieve enforcement accuracy within $\pm 2\%$ of the limit $N$ when
+    $M \gg N$ concurrent requests from one client are spread across two
+    gateway instances (primary metric).
+  \item Provide a self-service portal: JWT-based signup and login, API
+    registration with a configurable policy, and a dashboard showing
+    allowed versus blocked traffic, traffic over time and a request log.
+  \item Keep gateway-added latency at p95 $\le 50$\,ms and record at least
+    99.9\% of requests in PostgreSQL with the correct outcome.
+  \item Define and test the behaviour when Redis is unreachable, and prevent
+    the gateway from being used as an open proxy into private networks.
+  \item Build and test every change in CI and deploy the system on free
+    managed infrastructure.
+\end{enumerate}
+
+The original proposal used Spring Cloud Gateway for the proxy path and a
+separately hosted React dashboard. The completed implementation uses a
+dedicated proxy controller and a single-page dashboard served by the same
+Spring Boot application, so that the system ships as one container
+(Section~\ref{sec:evolution}). A staging environment, container image
+publishing, request replay and a live side-by-side algorithm comparison
+were planned but are future work, not completed functionality.
+
+% ===== CHAPTER 2: METHODOLOGY & DESIGN =====
+
+\chapter{Methodology and Design}
+
+\section{System Architecture}
+
+API Gateway has a \emph{control plane}, through which developers register
+APIs and read analytics, and a \emph{data plane}, which handles every
+proxied request using only the cached route, the API key and the shared
+counters in Redis. Figure~\ref{fig:highlevel} shows both planes. The work
+was delivered in weekly iterations by four parallel workstreams
+(Table~\ref{tab:workstreams}), each recorded in a weekly journal.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}p{3.7cm} p{4.4cm} L@{}}
+  \toprule
+  \textbf{Member} & \textbf{Workstream} & \textbf{Principal deliverables} \\
+  \midrule
+  Palak Mahajan (1024030755) & Gateway and distributed rate limiting &
+    Reverse proxy, Redis-backed token bucket and sliding window,
+    concurrency and fail-open tests, Cloudflare client-IP fix, readable
+    URLs \\
+  Aayush Kumar Singh (1024030758) & Persistence, authentication and
+    registration & JWT authentication, data model, API registration, SSRF
+    validation, asynchronous logging, log filters and completeness metric \\
+  Sarthak Jagota (1024030753) & Analytics and dashboard & Analytics API,
+    dashboard, CORS and 401 handling, Test lab and System page, live
+    accuracy verification \\
+  Dushyant Choudhary (1024030737) & Build, testing and delivery & Docker
+    and Docker Compose environment, Testcontainers setup, GitHub Actions
+    CI, deployment verification \\
+  \bottomrule
+\end{tabularx}
+\caption{Team workstreams and principal deliverables, taken from the weekly
+journals.}
+\label{tab:workstreams}
+\end{table}
+
+\subsection{High-Level Design}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=0.55cm]
+  % Control plane
+  \node[flow] (c1) {Developer signs up and logs in (JWT)};
+  \node[flow, right=of c1] (c2) {Register API and policy; validate target URL};
+  \node[flow, right=of c2] (c3) {PostgreSQL: users, APIs, policies, logs};
+  \node[flow, right=of c3] (c4) {Dashboard: aggregated traffic and logs};
+  \draw[arr] (c1) -- (c2);
+  \draw[arr] (c2) -- (c3);
+  \draw[arr] (c3) -- (c4);
+
+  % Data plane
+  \node[flow, below=2.1cm of c1] (d1) {Client request with \texttt{X-API-Key}};
+  \node[flow, right=of d1] (d2) {Resolve route (30\,s cache); verify key};
+  \node[flow, hl, right=of d2] (d3) {Atomic consume-or-reject in Redis};
+  \node[flow, right=of d3] (d4) {Forward to origin or HTTP~429; log asynchronously};
+  \draw[arr] (d1) -- (d2);
+  \draw[arr] (d2) -- (d3);
+  \draw[arr] (d3) -- (d4);
+
+  % Group frames
+  \begin{scope}[on background layer]
+    \node[grp, fit=(c1)(c4)] (gc) {};
+    \node[grp, fit=(d1)(d4)] (gd) {};
+  \end{scope}
+  \node[grplabel] at (gc.north east) {Control plane (developer, JWT)};
+  \node[grplabel] at (gd.north east) {Data plane (every proxied request)};
+
+  % Routes and policies flow from the control plane to the data plane
+  \draw[arr] (c3.south) -- ++(0,-0.75)
+        -| node[font=\scriptsize, below, pos=0.25]{routes and policies} (d2.north);
+\end{tikzpicture}
+\caption{Control plane and data plane. Request outcomes from the data
+plane are written back to PostgreSQL asynchronously.}
+\label{fig:highlevel}
+\end{figure}
+
+The \textbf{gateway} handles every request to \texttt{/g/\{name\}/**}. It
+resolves the registered API by its short name, verifies the
+\texttt{X-API-Key} header, asks the rate limiter for a decision, and either
+forwards the request or answers with HTTP~429. The \textbf{rate limiter}
+keeps all counter state in Redis, so gateway processes are stateless and
+any number of instances share one budget. The \textbf{management API},
+protected by JWT, lets owners register APIs, edit policies, rotate keys and
+delete APIs. The \textbf{dashboard} reads pre-aggregated statistics over
+REST~\cite{fielding2000}; aggregation happens in PostgreSQL, so raw logs
+are never sent to the browser. Figure~\ref{fig:components} shows the
+deployed components.
+
+\subsection{Component View}
+
+Figure~\ref{fig:components} shows how the components inside the single
+Spring Boot service relate to the external parties and the two data
+stores. The proxy path (left) and the management path (right) share the
+service but not their authorisation: the first uses the API key, the second
+a JWT.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/architecture.png}
+\caption{System architecture and request path. The dashed frame is the
+single deployable Spring Boot service; shaded boxes are the data stores.}
+\label{fig:components}
+\end{figure}
+
+\subsection{Use Case View}
+
+The system has two external actors (Figure~\ref{fig:usecase}). The
+\emph{Developer} owns APIs and uses the dashboard; every developer use case
+except signup and login requires a valid JWT. The \emph{API client} is any
+program that calls a registered API through its gateway URL. It never logs
+in and is identified only by its IP address, and its single use case is
+extended by the HTTP~429 response when its budget is exhausted.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.86\textwidth]{figures/use-case.png}
+\caption{Use case diagram.}
+\label{fig:usecase}
+\end{figure}
+
+\subsection{Class Structure}
+
+The code follows the layered structure of a Spring application:
+controllers receive HTTP requests, services hold business rules,
+repositories access the database and entities map to tables. The gateway
+package sits beside this structure because the proxy path does not query
+the database on every request. \texttt{RouteCache} is the meeting point of
+the two paths: the gateway reads routes from it, and
+\texttt{ApiRegistrationService} evicts entries after a policy edit or key
+rotation so that the change applies immediately on that instance
+(Figure~\ref{fig:classes}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/class-diagram.png}
+\caption{Class diagram of the main classes. Dashed arrows show
+dependencies through constructor injection; $+$ marks public and $-$
+private members.}
+\label{fig:classes}
+\end{figure}
+
+\subsection{Request Lifecycle}
+
+Figure~\ref{fig:lifecycle} traces a single request. Requests for unknown
+APIs or with an invalid key are rejected before any rate-limit state is
+touched, so they cannot consume a legitimate client's budget.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.62\textwidth]{figures/activity-diagram.png}
+\caption{Activity diagram for one gateway request. Requests rejected at the
+first two checks are not logged; a 502 is logged as \texttt{ALLOWED} with
+status 502, because the request passed the rate limiter.}
+\label{fig:lifecycle}
+\end{figure}
+
+\subsection{Technical Stack}
+
+The backend uses Java~17 and Spring Boot~4.1 with Spring Web MVC, Spring
+Data JPA, Spring Security and Bean Validation~\cite{springboot}. Rate
+limiting uses Bucket4j~8.19 with its Jedis integration~\cite{bucket4j} and
+a custom Lua script executed by Redis~7~\cite{redis} through the Jedis~5.2
+client. PostgreSQL~16 stores durable data. Authentication uses JJWT~0.12
+for JSON Web Tokens~\cite{rfc7519} and BCrypt for password
+hashing~\cite{bcrypt}. Outbound proxy calls use the JDK
+\texttt{HttpClient}. The dashboard is a dependency-free single-page
+application in HTML, CSS and JavaScript with inline SVG charts. Automated
+tests use JUnit~5 and Testcontainers~1.20, which start real Redis and
+PostgreSQL containers~\cite{testcontainers}. Maven, Docker and Docker
+Compose build and run the system; GitHub Actions provides CI; Render hosts
+the deployment behind Cloudflare; and UptimeRobot monitors availability.
+
+\section{Implementation Details}
+
+\subsection{Module 1: Gateway and Distributed Rate Limiting}
+
+\subsubsection{Proxy controller}
+
+A single controller handles \texttt{/g/\{name\}/**}. The remainder of the
+path, the query string, the method, the body and all end-to-end headers are
+forwarded unchanged. Hop-by-hop headers (\texttt{Connection},
+\texttt{Keep-Alive}, \texttt{Transfer-Encoding}, \texttt{TE},
+\texttt{Trailer}, \texttt{Upgrade} and the proxy authentication headers)
+are removed, as are \texttt{Host}, \texttt{Content-Length} and the
+gateway's own \texttt{X-API-Key}. Redirects from the origin are relayed to
+the client rather than followed. Outbound calls use HTTP/1.1 with a 5\,s
+connect timeout and a 30\,s request timeout; an unreachable origin yields
+HTTP~502.
+
+\subsubsection{Token bucket}
+
+A bucket of capacity $C$ is refilled continuously at rate $r = N/W$ tokens
+per second. If the bucket held $b(t_0)$ tokens at time $t_0$, at time $t$
+it holds
+\[
+  b(t) = \min\bigl(C,\; b(t_0) + r\,(t - t_0)\bigr).
+\]
+A request is admitted, consuming one token, if and only if $b(t) \ge 1$;
+otherwise the wait until the next token is
+$T_{\text{retry}} = \lceil (1 - b(t))/r \rceil$ seconds. Bursts of up to
+$C$ requests are allowed while the long-run rate is bounded by $r$. The
+capacity defaults to $N$ and can be set separately as a burst capacity.
+
+The bucket uses Bucket4j's compare-and-swap proxy manager for Redis.
+Bucket4j applies a configuration only when a bucket is first created, so
+the policy values are part of the Redis key (Listing~\ref{lst:tokenbucket}):
+an edited policy starts new buckets instead of silently reusing the old
+configuration. A bucket key expires ten seconds after the bucket would be
+full again, so idle clients do not accumulate in Redis.
+
+\begin{lstlisting}[language=Java,
+  caption={Token-bucket configuration and policy-dependent Redis key.},
+  label={lst:tokenbucket}]
+int capacity = r.burstCapacity() != null ? r.burstCapacity() : r.limit();
+BucketConfiguration config = BucketConfiguration.builder()
+    .addLimit(Bandwidth.builder()
+        .capacity(capacity)
+        .refillGreedy(r.limit(), Duration.ofSeconds(r.windowSeconds()))
+        .build())
+    .build();
+// Policy values are part of the key, so an edited policy starts fresh buckets.
+String key = "tb:" + r.apiId() + ":" + r.limit() + "/" + r.windowSeconds()
+           + "/" + capacity + ":" + clientId;
+\end{lstlisting}
+
+\subsubsection{Sliding window}
+
+Let $S$ be the set of timestamps of previously admitted requests. A request
+at time $t$ is admitted if and only if
+\[
+  \bigl|\{\, s \in S : s > t - W \,\}\bigr| < N,
+\]
+in which case $t$ is added to $S$. On rejection the wait is
+$s_{\min} + W - t$, where $s_{\min}$ is the oldest timestamp still in the
+window. An early version used Bucket4j's interval refill, which behaves as
+a \emph{fixed} window and can admit $2N$ requests around a window boundary
+(Section~\ref{sec:algcompare}). It was replaced by a sliding log
+implemented as one Lua script that Redis executes atomically
+(Listing~\ref{lst:sliding}). Admitted requests are stored in a sorted set
+scored by time; the script reads Redis's own clock, so clock differences
+between gateway instances cannot affect the decision.
+
+\begin{lstlisting}[language=LuaRedis,
+  caption={Atomic sliding-window check executed inside Redis (Lua).},
+  label={lst:sliding}]
+local key    = KEYS[1]
+local window = tonumber(ARGV[1])
+local limit  = tonumber(ARGV[2])
+local t      = redis.call('TIME')
+local now    = tonumber(t[1]) * 1000 + math.floor(tonumber(t[2]) / 1000)
+redis.call('ZREMRANGEBYSCORE', key, 0, now - window)
+if redis.call('ZCARD', key) < limit then
+  redis.call('ZADD', key, now, ARGV[3])
+  redis.call('PEXPIRE', key, window)
+  return -1
+end
+local oldest = redis.call('ZRANGE', key, 0, 0, 'WITHSCORES')
+return tonumber(oldest[2]) + window - now
+\end{lstlisting}
+
+\subsubsection{Decision path and failure policy}
+
+Figure~\ref{fig:decision} summarises the rate-limiter decision path. Both
+algorithms return a decision of the form (\emph{allowed},
+\emph{retryAfterSeconds}); the wait is rounded up to whole seconds with a
+minimum of one second. Redis connections use a 500\,ms socket timeout and
+a pool of at most 64 connections with a 500\,ms maximum wait. After any
+Redis error, the limiter bypasses Redis for five seconds and applies the
+configured fail policy directly. \emph{Fail-open} (the default) admits
+traffic without limits, preserving availability; \emph{fail-closed} rejects
+it with a five-second \texttt{Retry-After}, preserving protection. The
+policy can be switched from the dashboard's System page.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+  \node[box, text width=2.4cm, minimum height=1.2cm] (in) at (0,0)
+    {Route policy\\and client IP};
+  \node[box, text width=3.9cm, minimum height=1.3cm] (tb) at (4.3,1.05)
+    {Token bucket\\\scriptsize Bucket4j compare-and-swap\\\scriptsize key \texttt{tb:\{api\}:\{N/W/C\}:\{ip\}}};
+  \node[box, text width=3.9cm, minimum height=1.3cm] (sw) at (4.3,-1.05)
+    {Sliding window\\\scriptsize one Lua script (\texttt{EVAL})\\\scriptsize key \texttt{sw:\{api\}:\{ip\}}};
+  \node[box, hl, text width=2.6cm, minimum height=1.2cm] (dec) at (8.6,0)
+    {Decision\\\scriptsize allowed, or blocked with \texttt{Retry-After}};
+  \node[box, text width=2.0cm, minimum height=1.2cm] (out) at (11.9,0)
+    {Gateway\\\scriptsize forward or HTTP~429};
+  \node[box, fill=white, dashed, text width=5.2cm, minimum height=0.9cm] (fail) at (4.3,-2.9)
+    {Redis error or breaker open: skip Redis for 5\,s and apply fail-open / fail-closed};
+
+  \draw[arr] (in.east) -- ++(0.45,0) |- (tb.west);
+  \draw[arr] (in.east) -- ++(0.45,0) |- (sw.west);
+  \draw[arr] (tb.east) -- ++(0.45,0) |- (dec.west);
+  \draw[arr] (sw.east) -- ++(0.45,0) |- (dec.west);
+  \draw[arr] (dec) -- (out);
+  \draw[arr, dashed] (in.south) |- (fail.west);
+  \draw[arr, dashed] (fail.east) -| (dec.south);
+\end{tikzpicture}
+\caption{Rate-limiter decision path used for every proxied request.}
+\label{fig:decision}
+\end{figure}
+
+\subsubsection{Client identity behind Cloudflare}
+
+Budgets are kept per client IP address. The production deployment runs
+behind Cloudflare, where the socket address belongs to an edge server and
+changes between requests; this initially spread one client's requests
+across many buckets. When the \texttt{CLIENT\_IP\_HEADER} setting is
+\texttt{CF-Connecting-IP}, the gateway reads the real client address from
+that header, which Cloudflare sets and overwrites~\cite{cfheaders}. The
+setting is empty by default, because trusting such a header on a directly
+reachable server would let clients choose their own identity.
+
+\subsubsection{Route cache and readable URLs}
+
+Looking up the API and policy in PostgreSQL on every request would put
+database latency on the proxy path, so routes are cached for 30 seconds.
+Edits from the dashboard evict the entry immediately on the instance that
+handled them and take effect on other instances within 30 seconds. APIs
+are addressed by an owner-chosen short name of 3--40 lowercase letters,
+digits and hyphens (for example \texttt{/g/weatherhello/forecast});
+numeric identifiers remain valid for older registrations.
+
+\subsection{Module 2: Persistence, Authentication and Security}
+
+\subsubsection{Data model}
+
+Four entities are stored in PostgreSQL (Figure~\ref{fig:datamodel}). A
+policy is kept separate from its API, so the algorithm and budget can
+change without touching ownership data. The request log refers to an API
+by identifier only, keeping inserts cheap, and its composite index on
+\texttt{(api\_id, timestamp)} matches every dashboard query.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/er-diagram.png}
+\caption{Entity-relationship diagram. The dashed line is a logical
+reference without a foreign-key constraint.}
+\label{fig:datamodel}
+\end{figure}
+
+\subsubsection{Authentication and authorisation}
+
+Users sign up and log in with an email address and password of at least
+eight characters. Passwords are hashed with BCrypt and never stored in
+plain text, and login failures return the same message whether the email
+or the password was wrong. A successful login returns an HS256 JWT with a
+default 24-hour lifetime; the application refuses to start if the signing
+secret is shorter than 32 bytes. The API is stateless, and a missing or
+expired token returns HTTP~401 without a \texttt{WWW-Authenticate}
+challenge, so the browser shows no native login prompt and the dashboard
+can return the user to its own login page. Every management and dashboard
+endpoint operates only on the caller's own APIs; a request for another
+user's API returns HTTP~404 rather than 403, so identifiers are not
+revealed. Figure~\ref{fig:login} shows the account screens through which a
+developer obtains a token.
+
+\begin{figure}[htbp]
+\centering
+\screenshot{figures/signup.png}{0.485\textwidth}\hfill
+\screenshot{figures/login.png}{0.485\textwidth}
+\caption{Signup (left) and login (right) screens. Both submit to
+\texttt{/api/auth}, store the returned JWT in the browser and open the
+dashboard.}
+\label{fig:login}
+\end{figure}
+
+\subsubsection{Validation and error handling}
+
+Request bodies are validated with Bean Validation annotations, including
+the short-name pattern and a minimum of one for limits, windows and burst
+capacity. A global exception handler maps validation errors, bad
+credentials and missing resources to consistent JSON responses instead of
+stack traces. Registering an API and its policy happens in one
+transaction, so a failure on either side rolls both back.
+
+\subsubsection{Protection against SSRF}
+
+A gateway that forwards to arbitrary URLs could be abused to reach internal
+services or cloud metadata endpoints~\cite{owaspssrf}. Targets must use
+\texttt{http} or \texttt{https}, and \emph{every} address the host resolves
+to must be public. Loopback, link-local (including the
+\texttt{169.254.169.254} metadata address), private, any-local, multicast
+and IPv6 unique-local (\texttt{fc00::/7}) addresses are rejected. The check
+runs at registration and again whenever a route is reloaded into the cache,
+so a domain later pointed at an internal address stops working.
+
+\subsubsection{Secrets and API keys}
+
+Database credentials, the Redis URL and the JWT signing key are read from
+environment variables configured on the hosting platform, never from the
+repository. API keys are random UUIDs sent in a request header rather than
+the URL, so they do not appear in access logs or browser history. Keys can
+be rotated from the dashboard, after which the old key stops working.
+
+\subsection{Module 3: Request Logging and Analytics}
+
+\subsubsection{Asynchronous logging}
+
+After each rate-limit decision the gateway calls an \texttt{@Async}
+logging service, so the database insert runs on a separate thread pool and
+does not add to the client's response time. Each row records the API,
+client identity, outcome, HTTP status, gateway-added latency and
+timestamp. The trade-off is that a crash between sending the response and
+writing the row loses that row; the log-completeness metric quantifies
+this risk.
+
+\subsubsection{Gateway-added latency}
+
+For each proxied request the gateway records its total handling time minus
+the time spent waiting for the origin. This isolates the overhead the
+gateway itself adds, which is the quantity the latency objective concerns.
+
+\subsubsection{Server-side aggregation}
+
+All aggregation is performed in PostgreSQL: allowed and blocked counts per
+API over the last 24 hours, 24 hourly traffic buckets anchored at the
+current hour, p50 and p95 gateway-added latency computed with
+\texttt{percentile\_cont}, throughput over the last minute, a paginated
+request log filterable by outcome and API with pages capped at 100 rows,
+and a log-completeness ratio for a given time range and expected count.
+
+\subsection{Module 4: Software Integration and Delivery}
+
+\subsubsection{Requirements and design evolution}
+\label{sec:evolution}
+
+Iterations one to three used Spring Cloud Gateway (MVC variant) with
+routes declared in configuration. Once APIs were registered by users at
+runtime, every route had to be resolved per request from the database with
+its own key and policy. The team had also met a filter-ordering problem in
+which the framework's URL-resolution filter ran before the project's
+path-stripping filter. A dedicated controller built on the JDK
+\texttt{HttpClient} made the request path explicit, removed the version
+coupling between Spring Boot and the Spring Cloud release train, and gave
+direct control over header filtering, timeouts and latency measurement.
+Similarly, a React and Recharts dashboard built in an earlier iteration was
+replaced by a static page served by the backend, so that the whole system
+ships as one container with one URL. Table~\ref{tab:iterations} summarises
+how the system evolved, and Table~\ref{tab:trace} traces the major
+requirements to the delivered system.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}p{1.9cm} L@{}}
+  \toprule
+  \textbf{Iteration} & \textbf{Principal changes (from the weekly journals)} \\
+  \midrule
+  Week 1 & Spring Cloud Gateway proxy to a test origin with an in-memory
+    counter returning HTTP~429; JWT signup and login; Docker Compose
+    environment; path-stripping fix; API key moved from the URL into a
+    header \\
+  Week 2 & Redis and Bucket4j token bucket keyed by client IP (5 tokens per
+    20\,s); request validation, JSON error handling and the full data
+    model; analytics API and a first React dashboard \\
+  Week 3 & Testcontainers concurrency test (20 of 200 admitted); fail-open
+    behaviour; second algorithm; two-process shared-budget test; local
+    latency benchmark; API registration with SSRF validation; 401 without
+    a browser prompt \\
+  Week 4 & Policies loaded from PostgreSQL; asynchronous logging and
+    dashboard endpoints; consolidation into one Spring MVC proxy controller
+    and a static dashboard; database-side aggregation; GitHub Actions CI \\
+  Week 5 & End-to-end integration; log filters and the completeness test;
+    Test lab and System page; Docker deployment verification \\
+  12 Oct 2026 & Production fixes after live testing: \texttt{CF-Connecting-IP}
+    client identity, readable gateway URLs, UptimeRobot monitoring \\
+  \bottomrule
+\end{tabularx}
+\caption{Iteration history of the implementation.}
+\label{tab:iterations}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}p{3.6cm} L@{}}
+  \toprule
+  \textbf{Requirement} & \textbf{Implementation and verification} \\
+  \midrule
+  Transparent proxying & Gateway controller forwards path, query, method,
+    body and end-to-end headers; manual, browser and live tests \\
+  Per-client enforcement & Rate limiter keyed by API and client IP;
+    HTTP~429 with \texttt{Retry-After}; concurrency tests \\
+  Two algorithms & Bucket4j token bucket and Lua sliding window; tested
+    separately \\
+  Distributed correctness & One atomic Redis operation per decision;
+    two-instance test and manual two-process test \\
+  Self-service management & JWT authentication, registration, policy
+    edits, key rotation and deletion from the dashboard \\
+  Analytics & Database-side aggregation; summary, time series, logs and
+    completeness endpoints; repository filter tests \\
+  Bounded overhead & Route cache, asynchronous logging, per-request latency
+    recording; local benchmark \\
+  Failure behaviour & Configurable fail-open or fail-closed with a 5\,s
+    circuit breaker; automated failure-path test \\
+  Safe proxying & Target validation at registration and on every route
+    reload \\
+  Delivery & Dockerfile, Docker Compose, GitHub Actions CI, automatic
+    Render deployment, UptimeRobot monitoring \\
+  Not demonstrated & Staging environment, image publishing, request replay,
+    usability study \\
+  \bottomrule
+\end{tabularx}
+\caption{Traceability from major requirements to the delivered system.}
+\label{tab:trace}
+\end{table}
+
+\subsubsection{Frontend and backend}
+
+The backend is a single Spring Boot application that serves the
+gateway, the management and dashboard REST API, and the static dashboard.
+Security is stateless: JWT authenticates management calls, while gateway
+traffic is authorised by the API key inside the gateway controller. CORS
+allows any origin, because authentication uses a bearer header rather than
+cookies, and exposes \texttt{Retry-After} so that browser clients can read
+it. Table~\ref{tab:endpoints} lists the HTTP interface.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}l p{5.2cm} l L@{}}
+  \toprule
+  \textbf{Method} & \textbf{Path} & \textbf{Auth} & \textbf{Purpose} \\
+  \midrule
+  POST & \texttt{/api/auth/signup} & None & Create an account \\
+  POST & \texttt{/api/auth/login} & None & Obtain a JWT \\
+  GET, POST & \texttt{/api/apis} & JWT & List or register APIs \\
+  GET, PUT, DELETE & \texttt{/api/apis/\{id\}} & JWT & Read, update policy or delete \\
+  POST & \texttt{/api/apis/\{id\}/rotate-key} & JWT & Issue a new API key \\
+  GET & \texttt{/api/stats/summary} & JWT & Allowed and blocked counts \\
+  GET & \texttt{/api/stats/timeseries} & JWT & 24 hourly traffic points \\
+  GET & \texttt{/api/logs} & JWT & Paginated, filtered request log \\
+  GET & \texttt{/api/stats/\{id\}/completeness} & JWT & Log-completeness ratio \\
+  GET & \texttt{/api/system/health} & JWT & Redis health and latency \\
+  PUT & \texttt{/api/system/settings} & JWT & Change the fail policy \\
+  Any & \texttt{/g/\{name\}/**} & API key & Proxied, rate-limited traffic \\
+  \bottomrule
+\end{tabularx}
+\caption{HTTP interface of the application.}
+\label{tab:endpoints}
+\end{table}
+
+\subsubsection{Dashboard and demonstration}
+
+Visitors first see a public landing page that explains the service and
+links to signup and login (Figure~\ref{fig:landing}). After login, the
+dashboard has five views. \emph{Overview} shows totals and a 24-hour
+traffic chart. \emph{My APIs} registers, edits, rotates keys for and
+deletes APIs, with a ready-to-copy \texttt{curl} example. \emph{Request
+logs} provides filters and pagination. \emph{Test lab} fires a chosen
+number of concurrent requests at one of the user's gateway URLs and reports
+admitted and blocked counts and the deviation from the limit; it also
+contains a simulated side-by-side comparison of the two algorithms.
+\emph{System} shows Redis health, the fail policy and latency figures. The
+layout is responsive and works at phone width.
+Figure~\ref{fig:landing} shows the public landing page, and
+Table~\ref{tab:screens} lists the authenticated screens and the endpoints
+each one reads.
+
+\begin{figure}[htbp]
+\centering
+\screenshot{figures/landing-desktop.png}{0.69\textwidth}\hfill
+\screenshot{figures/landing-mobile.png}{0.215\textwidth}
+\caption{Public landing page: desktop layout at 1366\,px (left) and
+mobile layout at 390\,px (right).}
+\label{fig:landing}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}p{2.2cm} p{4.6cm} L@{}}
+  \toprule
+  \textbf{Screen} & \textbf{Endpoints used} & \textbf{Function} \\
+  \midrule
+  Overview & \texttt{/api/stats/summary}, \texttt{/api/stats/timeseries} &
+    Allowed and blocked totals, 24-hour traffic chart, per-API breakdown \\
+  My APIs & \texttt{/api/apis} (GET, POST, PUT, DELETE),
+    \texttt{/rotate-key} & Register an API; view the gateway URL, API key
+    and \texttt{curl} example; edit the policy; rotate the key; delete \\
+  Request logs & \texttt{/api/logs} & Paginated log with outcome and API
+    filters \\
+  Test lab & The user's own gateway URL & Fires concurrent requests and
+    reports admitted, blocked and deviation from the limit; simulated
+    comparison of the two algorithms \\
+  System & \texttt{/api/system/health}, \texttt{/api/system/settings} &
+    Redis status, fail-policy setting, p50 and p95 gateway-added latency,
+    throughput \\
+  \bottomrule
+\end{tabularx}
+\caption{Authenticated dashboard screens.}
+\label{tab:screens}
+\end{table}
+
+\subsubsection{Repository structure and dependencies}
+
+\noindent
+\begin{minipage}[t]{0.44\textwidth}
+\begin{lstlisting}[style=tree]
+API-Gateway-Project/
+  README.md
+  .github/workflows/ci.yml
+  Journals/
+  Project Proposal/
+  Project Report/
+  codebase/
+    Dockerfile
+    docker-compose.yml
+    pom.xml, mvnw, mvnw.cmd
+    src/main/resources/
+      application.properties
+      static/index.html
+\end{lstlisting}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.53\textwidth}
+\begin{lstlisting}[style=tree]
+src/main/java/com/gateway/api_gateway/
+  gateway/     proxy, rate limiter, route cache
+  controller/  auth, APIs, dashboard, system
+  service/     registration, logging, URL checks
+  security/    JWT utility and filter
+  entity/      JPA entities
+  repository/  Spring Data repositories
+  dto/         request and response records
+  config/      security, error handling
+src/test/java/com/gateway/api_gateway/
+  RateLimitConcurrencyTest.java
+  repository/  log filter tests
+  service/     log completeness test
+\end{lstlisting}
+\end{minipage}
+
+\medskip
+Dependency versions are fixed in \texttt{pom.xml}: the Spring Boot~4.1.0
+parent, Bucket4j~8.19.0, Jedis~5.2.0, JJWT~0.12.5 and Testcontainers~1.20.4.
+The build targets Java~17. Runtime behaviour is configured entirely through
+environment variables (Table~\ref{tab:config}).
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}p{4.2cm} L@{}}
+  \toprule
+  \textbf{Variable} & \textbf{Purpose (default)} \\
+  \midrule
+  \texttt{DB\_URL}, \texttt{DB\_USERNAME}, \texttt{DB\_PASSWORD} &
+    PostgreSQL connection (local database) \\
+  \texttt{REDIS\_URL} & Redis connection (\texttt{redis://localhost:6379}) \\
+  \texttt{JWT\_SECRET} & HS256 signing key, at least 32 bytes
+    (development value only) \\
+  \texttt{JWT\_EXPIRATION\_MS} & Token lifetime (86{,}400{,}000\,ms, 24 hours) \\
+  \texttt{FAIL\_POLICY} & Behaviour when Redis is down: \texttt{open} or
+    \texttt{closed} (\texttt{open}) \\
+  \texttt{CLIENT\_IP\_HEADER} & Trusted client-IP header, e.g.\
+    \texttt{CF-Connecting-IP} (empty) \\
+  \texttt{PORT} & HTTP port (8080) \\
+  \bottomrule
+\end{tabularx}
+\caption{Runtime configuration.}
+\label{tab:config}
+\end{table}
+
+\subsubsection{Codebase composition and quality checks}
+
+Table~\ref{tab:codebase} and Figure~\ref{fig:codebase} summarise the
+delivered source, counted directly from the repository (physical lines,
+including comments and blank lines). The gateway package, which contains
+the proxy, both rate-limiting algorithms and the route cache, is the
+largest, reflecting where the project's engineering effort was
+concentrated. The dashboard is a single 28\,KB HTML file with no build step
+or third-party JavaScript, and the only external resource it loads is a web
+font. Quality checks are applied at several levels: Bean Validation on
+every request body, a startup check on the JWT secret length, owner-scoped
+queries on every management endpoint, and the CI build, which fails if any
+integration test fails. The schema is managed by Hibernate
+(\texttt{ddl-auto=update}); versioned migrations are listed as future
+work.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}l r r L@{}}
+  \toprule
+  \textbf{Package} & \textbf{Files} & \textbf{Lines} & \textbf{Responsibility} \\
+  \midrule
+  \texttt{gateway}    & 3 & 398 & Proxy controller, rate limiter, route cache \\
+  \texttt{service}    & 5 & 334 & Registration, authentication, logging,
+                                  completeness, URL validation \\
+  \texttt{controller} & 4 & 261 & Authentication, API management, dashboard,
+                                  system endpoints \\
+  \texttt{entity}     & 4 & 218 & User, registered API, policy, request log \\
+  \texttt{repository} & 4 & 138 & Spring Data repositories and aggregation
+                                  queries \\
+  \texttt{security}   & 2 & 129 & JWT utility and authentication filter \\
+  \texttt{config}     & 2 & 126 & Security configuration, exception handler \\
+  \texttt{dto}        & 3 & 108 & Request and response records \\
+  (root)              & 2 &  52 & Application entry point, Redis configuration \\
+  \midrule
+  \textbf{Main Java total} & \textbf{29} & \textbf{1{,}764} & \\
+  Tests               & 3 & 307 & Accuracy, failure path, logging, filters \\
+  Dashboard           & 1 & 167 & Single-page HTML, CSS and JavaScript
+                                  (minified lines) \\
+  \bottomrule
+\end{tabularx}
+\caption{Composition of the delivered codebase.}
+\label{tab:codebase}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  xbar,
+  width=0.82\textwidth,
+  height=6.4cm,
+  bar width=9pt,
+  xmin=0, xmax=470,
+  xlabel={Lines of Java},
+  symbolic y coords={root,dto,config,security,repository,entity,controller,service,gateway},
+  ytick=data,
+  yticklabels={(root),dto,config,security,repository,entity,controller,service,gateway},
+  yticklabel style={font=\small\ttfamily},
+  nodes near coords,
+  nodes near coords style={font=\scriptsize},
+  enlarge y limits=0.08,
+  xmajorgrids,
+  grid style={black!12},
+  axis x line*=bottom,
+  axis y line*=left
+]
+  \addplot[fill=accent!75, draw=accent] coordinates {
+    (52,root) (108,dto) (126,config) (129,security) (138,repository)
+    (218,entity) (261,controller) (334,service) (398,gateway)};
+\end{axis}
+\end{tikzpicture}
+\caption{Lines of main Java source by package.}
+\label{fig:codebase}
+\end{figure}
+
+\subsubsection{Build, CI and deployment}
+
+A GitHub Actions workflow runs \texttt{./mvnw -B verify} on every push and
+pull request, compiling the application and running the integration suite
+against real Redis and PostgreSQL containers. A multi-stage Dockerfile
+builds with Maven and packages the application on a Java~17 runtime image.
+Render redeploys the container automatically when commits reach the main
+branch, and UptimeRobot checks the site periodically, which also prevents
+the free-tier instance from sleeping (Figure~\ref{fig:delivery}).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  stage/.style={box, minimum width=2.9cm, minimum height=1.05cm},
+  ext/.style={box, fill=white, minimum width=2.9cm, minimum height=1.05cm}
+]
+  \node[ext]       (push)   at (0,0)       {Developer\\\scriptsize push to \texttt{main}};
+  \node[stage]     (ci)     at (3.7,1.1)   {GitHub Actions\\\scriptsize \texttt{mvn verify} +\\\scriptsize Testcontainers};
+  \node[stage]     (render) at (3.7,-1.1)  {Render\\\scriptsize Docker build\\\scriptsize and deploy};
+  \node[ext]       (cf)     at (7.4,-1.1)  {Cloudflare\\\scriptsize edge proxy};
+  \node[stage, hl] (app)    at (11.1,-1.1) {Live gateway\\\scriptsize single container};
+  \node[ext]       (up)     at (11.1,1.1)  {UptimeRobot\\\scriptsize periodic checks};
+
+  \draw[arr] (push) |- node[lbl, pos=0.75]{test} (ci);
+  \draw[arr] (push) |- node[lbl, pos=0.75]{deploy} (render);
+  \draw[arr] (render) -- (cf);
+  \draw[arr] (cf) -- (app);
+  \draw[arr, dashed] (up) -- node[lbl]{HTTP probe} (app);
+\end{tikzpicture}
+\caption{Build, test and deployment pipeline. CI and deployment currently
+run in parallel; a failing build does not block deployment.}
+\label{fig:delivery}
+\end{figure}
+
+\subsubsection{Reproduction}
+
+From the \texttt{codebase} directory, the whole system (application,
+PostgreSQL and Redis) starts with one command:
+
+\begin{lstlisting}[style=plainbox]
+cd codebase
+docker compose up --build
+# Dashboard and gateway: http://localhost:8080/
+
+# Build and run the full test suite (Docker must be running)
+./mvnw -B verify
+\end{lstlisting}
+
+Table~\ref{tab:entry} lists the main entry points.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}p{4.2cm} L@{}}
+  \toprule
+  \textbf{Operation} & \textbf{Command} \\
+  \midrule
+  Full system & \texttt{docker compose up --build} \\
+  Data stores only & \texttt{docker compose up -d postgres redis} \\
+  Application from source & \texttt{./mvnw spring-boot:run} \\
+  Full test suite & \texttt{./mvnw -B verify} \\
+  Accuracy and failure tests & \texttt{./mvnw -Dtest=RateLimitConcurrencyTest test} \\
+  Container image & \texttt{docker build -t api-gateway .} \\
+  \bottomrule
+\end{tabularx}
+\caption{Build, run and test entry points (run from \texttt{codebase/}).}
+\label{tab:entry}
+\end{table}
+
+% ===== CHAPTER 3: RESULTS & EVALUATION =====
+
+\chapter{Results and Evaluation}
+
+\section{Testing Methodology}
+
+All automated tests run against \emph{real} Redis~7 and PostgreSQL~16
+instances started by Testcontainers rather than in-memory substitutes,
+because the behaviour under test (atomic Redis operations, the asynchronous
+thread pool and PostgreSQL query semantics) differs in ways that matter.
+The suite runs in CI on every push. Rate-limiter behaviour, including the
+Redis failure path, is tested directly against the \texttt{RateLimiter}
+class without starting the web application. Endpoints were also exercised
+manually with \texttt{curl}, Postman and the browser, including refill
+behaviour, stopping Redis while the gateway was running, CORS from a
+browser origin, and the Test lab on the live deployment.
+Table~\ref{tab:evidence} summarises the verification evidence and its
+scope.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}p{4.4cm} L@{}}
+  \toprule
+  \textbf{Test} & \textbf{Evidence / result} \\
+  \midrule
+  Automated suite & 8 of 8 tests passed (15~October~2026) \\
+  Two-instance accuracy & 20 of 400 admitted for each algorithm, $N = 20$ \\
+  Single-instance accuracy (week~3) & 20 of 200 admitted from 20 threads,
+    $N = 20$ \\
+  Two running gateways (manual) & One shared budget across ports 8080 and
+    8081 \\
+  Live deployment (Test lab) & 0\% deviation; one consistent client IP in
+    the log \\
+  Redis failure path & Fail-open admits, fail-closed rejects; breaker
+    answers in under 50\,ms \\
+  Log completeness & 2{,}000 of 2{,}000 concurrent writes persisted \\
+  Gateway overhead & $\approx 26.5$\,ms mean over 20 requests (local) \\
+  Load test on deployed system & Not performed \\
+  Usability study & Not performed \\
+  \bottomrule
+\end{tabularx}
+\caption{Verification evidence and its scope.}
+\label{tab:evidence}
+\end{table}
+
+\subsection{Automated Test Suite}
+
+Table~\ref{tab:tests} lists the automated tests. The accuracy test creates
+two independent rate-limiter instances, each with its own Redis connection
+pool, exactly as two application servers would have. It sends 400 requests
+from 32 threads for one client identity, alternating between the
+instances, against a limit of $N = 20$ with a one-hour window so that no
+refill occurs. The two accuracy tests pass if the admitted count is within
+one request of $N$; in both runs exactly 20 were admitted.
+Figure~\ref{fig:testpipeline} shows the pipeline of this experiment.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=0.42cm,
+  step/.style={box, text width=2.25cm, minimum height=1.55cm}]
+  \node[step] (s1) {Testcontainers starts a real Redis~7};
+  \node[step, right=of s1] (s2) {Two limiter instances, separate connection pools};
+  \node[step, right=of s2] (s3) {400 requests from 32 threads, alternating instances};
+  \node[step, right=of s3] (s4) {Count decisions with \emph{allowed} = true};
+  \node[step, hl, right=of s4] (s5) {Assert $|A - N| \le 1$ for $N = 20$};
+  \draw[arr] (s1) -- (s2);
+  \draw[arr] (s2) -- (s3);
+  \draw[arr] (s3) -- (s4);
+  \draw[arr] (s4) -- (s5);
+\end{tikzpicture}
+\caption{Pipeline of the distributed enforcement-accuracy experiment, run
+once per algorithm with a one-hour window so that no refill occurs.}
+\label{fig:testpipeline}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}p{5.4cm} L p{2.0cm}@{}}
+  \toprule
+  \textbf{Test} & \textbf{What it verifies} & \textbf{Result} \\
+  \midrule
+  \texttt{tokenBucketIsExact\allowbreak AcrossTwoInstances} &
+    Token bucket, 2 instances, 400 requests, $N = 20$ & 20 admitted \\
+  \texttt{slidingWindowIsExact\allowbreak AcrossTwoInstances} &
+    Sliding window, 2 instances, 400 requests, $N = 20$ & 20 admitted \\
+  \texttt{failOpenAndFailClosed\allowbreak WhenRedisIsDown} &
+    Redis down: fail-open admits, fail-closed rejects; breaker answers in
+    under 50\,ms & Pass \\
+  \texttt{concurrentAsyncLogging\allowbreak\_meetsCompletenessTarget} &
+    2{,}000 concurrent asynchronous log writes from 50 threads reach
+    PostgreSQL & 2{,}000 / 2{,}000 \\
+  \texttt{filtersByOutcome} & Log filter by outcome & Pass \\
+  \texttt{filtersByClientIdentity} & Log filter by client identity & Pass \\
+  \texttt{filtersByDateRange} & Log filter by date range & Pass \\
+  \texttt{neverLeaksAcrossApiId} & No rows returned from another API & Pass \\
+  \bottomrule
+\end{tabularx}
+\caption{Automated test suite results (8 tests, 0 failures).}
+\label{tab:tests}
+\end{table}
+
+\subsection{Evaluation Protocol}
+
+For a configured limit $N$, let $A$ be the number of requests admitted when
+$M \gg N$ concurrent requests are issued from one client identity across
+all gateway instances. Enforcement accuracy is reported as the deviation
+\[
+  \delta = \frac{A - N}{N} \times 100\%, \qquad \text{target } |\delta| \le 2\%.
+\]
+A positive deviation indicates a race in the counter path; a negative
+deviation indicates an over-strict window boundary. For request $i$ with
+handling interval $[t_i^{\text{start}}, t_i^{\text{end}}]$ and origin wait
+$u_i$, the gateway-added latency is
+$L_i = (t_i^{\text{end}} - t_i^{\text{start}}) - u_i$, summarised by its
+p50 and p95. Log completeness over a window is
+$\kappa = n_{\text{logged}} / n_{\text{expected}}$, where
+$n_{\text{expected}}$ comes from the load driver's own tally (target
+$\kappa \ge 0.999$). Availability is the fraction of successful periodic
+checks (target $\ge 99\%$).
+
+\section{Performance Metrics}
+
+\subsection{Enforcement Accuracy}
+
+Figure~\ref{fig:accuracy} shows the admitted counts in the accuracy
+experiments. With shared atomic state, both algorithms admitted exactly
+$N$ requests ($\delta = 0\%$). For contrast, the fourth bar shows the
+expected result of two independent local counters, which would each grant
+the full budget.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar,
+  bar width=24pt,
+  width=0.92\textwidth,
+  height=6.2cm,
+  ymin=0, ymax=48,
+  ylabel={Admitted requests},
+  symbolic x coords={s1,tb,sw,naive},
+  xtick=data,
+  xticklabels={{Single instance\\200 requests},{Two instances\\token bucket},{Two instances\\sliding window},{Two local counters\\(expected)}},
+  xticklabel style={align=center, font=\small},
+  nodes near coords,
+  nodes near coords style={font=\small},
+  enlarge x limits=0.15,
+  ymajorgrids,
+  grid style={black!12},
+  axis x line*=bottom,
+  axis y line*=left
+]
+  \addplot[fill=accent!75, draw=accent, bar shift=0pt]
+    coordinates {(s1,20) (tb,20) (sw,20)};
+  \addplot[fill=black!20, draw=black!50, bar shift=0pt]
+    coordinates {(naive,40)};
+  \draw[dashed, thick, red!60!black]
+    ({rel axis cs:0,0}|-{axis cs:s1,20}) -- ({rel axis cs:1,0}|-{axis cs:s1,20});
+  \node[font=\scriptsize, red!60!black, anchor=north west]
+    at (rel axis cs:0.01,0.98) {dashed line: limit $N = 20$};
+\end{axis}
+\end{tikzpicture}
+\caption{Admitted requests for a limit of $N = 20$. The last bar is the
+expected value without shared state, not a measurement.}
+\label{fig:accuracy}
+\end{figure}
+
+Figure~\ref{fig:outcomes} places the measured experiments side by side as
+shares of the requests sent. In every case the admitted share equals the
+configured budget divided by the number of requests, and every remaining
+request was rejected (HTTP~429 when sent through the gateway).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  xbar stacked,
+  width=0.66\textwidth,
+  height=6.2cm,
+  bar width=13pt,
+  xmin=0, xmax=100,
+  xlabel={Share of requests sent (\%)},
+  symbolic y coords={sw,tb,s1,w2},
+  ytick=data,
+  yticklabels={{Two instances, sliding\\window (20 of 400)},
+               {Two instances, token\\bucket (20 of 400)},
+               {Single instance,\\week~3 (20 of 200)},
+               {Burst, week~2\\(5 of 8)}},
+  yticklabel style={font=\small, align=right},
+  enlarge y limits=0.18,
+  legend style={at={(0.5,1.03)}, anchor=south, legend columns=2,
+                draw=none, font=\small},
+  xmajorgrids,
+  grid style={black!12},
+  axis x line*=bottom,
+  axis y line*=left
+]
+  \addplot[fill=accent!75, draw=accent]
+    coordinates {(5,sw) (5,tb) (10,s1) (62.5,w2)};
+  \addplot[fill=red!45, draw=red!60!black]
+    coordinates {(95,sw) (95,tb) (90,s1) (37.5,w2)};
+  \legend{Admitted, Rejected}
+\end{axis}
+\end{tikzpicture}
+\caption{Admitted and rejected shares in the measured enforcement
+experiments. Labels give admitted and total request counts.}
+\label{fig:outcomes}
+\end{figure}
+
+\subsection{Shared Budget Across Gateway Processes}
+
+In a manual test, two complete gateway processes on ports 8080 and 8081
+used one Redis server with a five-request token bucket. Alternating
+requests between the ports admitted six requests in total, not the ten
+that two independent budgets would allow; the sixth corresponds to a token
+refilled during the test. Both ports returned HTTP~429 once the shared
+budget was spent.
+
+\subsection{Refill and Retry-After Behaviour}
+
+In the week-two test, with a capacity of five tokens refilled over 20
+seconds, a burst of eight requests admitted five and rejected three, and
+the bucket was full again after about 20 seconds.
+Figure~\ref{fig:tokens} shows the token level this configuration implies.
+Because the refill rate is 0.25 tokens per second, the first rejected
+client is told to retry after four seconds rather than after the whole
+window.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.82\textwidth,
+  height=5.2cm,
+  xmin=-3, xmax=26,
+  ymin=0, ymax=6.2,
+  xlabel={Time since burst (s)},
+  ylabel={Tokens available},
+  ytick={0,1,2,3,4,5},
+  xtick={0,4,8,12,16,20,24},
+  ymajorgrids, xmajorgrids,
+  grid style={black!10}
+]
+  \addplot[dashed, black!45] coordinates {(-3,5) (26,5)};
+  \addplot[accent, very thick] coordinates {(-3,5) (0,5) (0,0) (20,5) (26,5)};
+  \node[anchor=south west, font=\scriptsize] at (axis cs:-2.8,5) {capacity $C = 5$};
+  \node[anchor=west, font=\scriptsize, align=left] at (axis cs:0.5,4.0)
+    {burst of 8 requests:\\5 admitted, 3 rejected (HTTP~429)};
+  \draw[densely dotted, thick, red!60!black] (axis cs:4,0) -- (axis cs:4,1);
+  \node[anchor=west, font=\scriptsize, align=left] at (axis cs:4.3,0.55)
+    {first token after 4\,s\\(\texttt{Retry-After: 4})};
+\end{axis}
+\end{tikzpicture}
+\caption{Token level implied by the week-two configuration ($C = 5$, five
+tokens per 20\,s). The observed burst outcome and full refill after about
+20\,s matched this model.}
+\label{fig:tokens}
+\end{figure}
+
+\subsection{Failure Behaviour}
+
+With Redis unreachable, the fail-open limiter admitted the request and the
+fail-closed limiter rejected it. A second call to the fail-closed limiter
+was answered by the circuit breaker in under 50\,ms without contacting
+Redis. Manually stopping Redis while the gateway was running produced a
+warning in the log and unlimited traffic under fail-open; enforcement
+resumed automatically when Redis recovered.
+
+\subsection{Log Completeness}
+
+Two thousand calls to the asynchronous logging service from a 50-thread
+pool were all persisted to PostgreSQL ($\kappa = 1.0$, target $0.999$). The
+test waits for the asynchronous pool to flush before counting, so it
+measures loss under concurrency, not loss caused by a process crash.
+
+\subsection{Gateway-Added Latency}
+
+Twenty requests sent directly to an origin (httpbin) were compared with
+twenty sent through the gateway, using persistent connections on both
+sides. The gateway added approximately 26.5\,ms on average, within the
+50\,ms budget. An earlier run appeared to show the gateway 760\,ms
+\emph{faster} than the origin, because each direct call paid a new TLS
+handshake while the gateway reused a warm connection; the like-for-like
+benchmark corrected this. The deployed system now records gateway-added
+latency for every request and reports p50 and p95 on the System page.
+
+\subsection{Summary Against Targets}
+
+Table~\ref{tab:performance} compares the measured results with the
+targets set in the proposal.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}p{4.3cm} p{2.5cm} L@{}}
+  \toprule
+  \textbf{Metric} & \textbf{Target} & \textbf{Achieved} \\
+  \midrule
+  \rowcolor{accentfill}
+  Enforcement accuracy, two instances, $M = 20N$ & $|\delta| \le 2\%$ &
+    20 of 400 admitted for both algorithms ($\delta = 0\%$) \\
+  Enforcement accuracy, live deployment & $|\delta| \le 2\%$ &
+    0\% deviation in the Test lab \\
+  Shared budget across processes & One budget &
+    6 admitted in total, not 10 \\
+  Gateway-added latency & p95 $\le 50$\,ms &
+    $\approx 26.5$\,ms mean (local); deployed p95 not yet recorded \\
+  Log completeness & $\ge 99.9\%$ & 100\% (2{,}000 of 2{,}000) \\
+  Redis failure handling & Defined and tested &
+    Both policies verified; breaker under 50\,ms \\
+  Availability & $\ge 99\%$ &
+    Monitored; figure for a fixed period not yet reported \\
+  \bottomrule
+\end{tabularx}
+\caption{Measured results against proposal targets. The highlighted row is
+the primary metric.}
+\label{tab:performance}
+\end{table}
+
+\section{Analysis}
+
+\subsection{Implications for Distributed Rate Limiting}
+
+The accuracy results confirm that correctness depends on atomicity rather
+than on the choice of algorithm. A read--modify--write sequence split
+across network calls is a classic lost-update race~\cite{kleppmann2017}:
+two instances can both read ``one slot left'' and both admit a request.
+Making each decision a single atomic operation inside Redis removes this
+race, and both algorithms admitted exactly $N$ of $20N$ concurrent
+requests. Because the gateway processes hold no counter state, instances
+can be added or removed behind a load balancer without coordination; the
+shared Redis server becomes the component whose availability and latency
+matter, which is why its failure behaviour is explicit.
+
+\subsection{Algorithm Comparison}
+\label{sec:algcompare}
+
+Table~\ref{tab:algcompare} compares the two implementations. The token
+bucket is cheaper per client and tolerates bursts; the sliding log is
+stricter at window boundaries at the cost of storing up to $N$ timestamps
+per client. Figure~\ref{fig:boundary} illustrates why the fixed window
+used in the first ``sliding window'' attempt was replaced.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}p{3.1cm} L L@{}}
+  \toprule
+  \textbf{Aspect} & \textbf{Token bucket} & \textbf{Sliding window (log)} \\
+  \midrule
+  Burst behaviour & Up to $C$ requests at once, then rate $N/W$ &
+    At most $N$ in any interval of length $W$ \\
+  Redis state per client & One serialised bucket state, $O(1)$ &
+    Up to $N$ timestamps in a sorted set, $O(N)$ \\
+  Atomicity & Bucket4j compare-and-swap & One Lua script (\texttt{EVAL}) \\
+  Clock & Bucket4j client-side clock (gateway host) & Redis server clock
+    (\texttt{TIME}) \\
+  \texttt{Retry-After} & Time to next token from the Bucket4j probe &
+    Oldest timestamp $+\,W -$ now \\
+  Policy edits & Policy values in the key start a fresh bucket &
+    Limit and window are passed on every call \\
+  Key expiry & Ten seconds after the bucket would be full & Window length
+    after the last admission \\
+  \bottomrule
+\end{tabularx}
+\caption{Comparison of the two rate-limiting implementations.}
+\label{tab:algcompare}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  font=\small,
+  okreq/.style={circle, fill=accent, inner sep=1.6pt},
+  noreq/.style={cross out, draw=red!70!black, thick, inner sep=2pt}
+]
+  \foreach \y/\name in {1.7/Fixed window, 0/Sliding window} {
+    \draw[->] (0,\y) -- (10.8,\y) node[right]{$t$};
+    \node[anchor=east, font=\small\bfseries] at (-0.25,\y) {\name};
+    \foreach \x/\l in {0/0, 5/W, 10/2W}
+      \draw (\x,\y+0.12) -- (\x,\y-0.12) node[below, font=\scriptsize]{$\l$};
+  }
+  % Fixed window: both bursts admitted
+  \foreach \i in {0,...,4} \node[okreq] at ({4.0+0.2*\i},2.05) {};
+  \foreach \i in {0,...,4} \node[okreq] at ({5.2+0.2*\i},2.05) {};
+  \node[font=\scriptsize, anchor=south east] at (4.85,2.2) {$N$ admitted};
+  \node[font=\scriptsize, anchor=south west] at (5.15,2.2) {$N$ admitted};
+  % Sliding window: second burst rejected
+  \foreach \i in {0,...,4} \node[okreq] at ({4.0+0.2*\i},0.35) {};
+  \foreach \i in {0,...,4} \node[noreq] at ({5.2+0.2*\i},0.35) {};
+  \node[font=\scriptsize, anchor=south east] at (4.85,0.5) {$N$ admitted};
+  \node[font=\scriptsize, anchor=south west, red!60!black] at (5.15,0.5) {rejected};
+  \draw[dashed, black!50] (1.0,-0.55) -- (1.0,1.0) -- (6.4,1.0) -- (6.4,-0.55);
+  \node[font=\scriptsize, black!60, anchor=north] at (3.5,-0.55)
+    {any window of length $W$ holds at most $N$};
+\end{tikzpicture}
+\caption{Illustration of a burst at a window boundary. A fixed window
+admits $2N$ requests within a short interval; the sliding window admits at
+most $N$ in any interval of length $W$.}
+\label{fig:boundary}
+\end{figure}
+
+\subsection{Security Analysis}
+
+Table~\ref{tab:security} summarises the main threats, the mitigations in
+place and the residual risk.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}p{3.0cm} L L@{}}
+  \toprule
+  \textbf{Threat} & \textbf{Mitigation} & \textbf{Residual risk} \\
+  \midrule
+  SSRF through a target URL & Scheme check; all resolved addresses must be
+    public; re-checked on route reload & DNS rebinding between the check
+    and the connection \\
+  Spoofed client identity & Forwarded IP header trusted only when
+    configured; off by default & Clients behind one NAT share a budget \\
+  API key exposure & Key in a header, not the URL; stripped before
+    forwarding; rotation & Keys stored in plain text \\
+  Account compromise & BCrypt hashing; generic login error; minimum JWT
+    secret length enforced & No login throttling; tokens cannot be revoked
+    early \\
+  Cross-tenant access & Owner-scoped queries; 404 for foreign identifiers;
+    isolation test for logs & Limited automated authorisation tests \\
+  Fail-policy misuse & Policy explicit and visible on the System page &
+    Any authenticated user can change it; held per instance \\
+  Large payloads & 5\,s connect and 30\,s request timeouts & Bodies are
+    fully buffered in memory \\
+  \bottomrule
+\end{tabularx}
+\caption{Threats, mitigations and residual risk.}
+\label{tab:security}
+\end{table}
+
+\subsection{Challenges and Resolutions}
+
+Table~\ref{tab:challenges} summarises the main technical problems found
+during development. Several were discovered only by testing the system's
+real behaviour rather than trusting its configuration.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}p{3.1cm} L L@{}}
+  \toprule
+  \textbf{Challenge} & \textbf{Root cause} & \textbf{Resolution} \\
+  \midrule
+  Policy edits silently ignored & Bucket4j applies a configuration only
+    when a bucket is first created & Policy values included in the Redis
+    key \\
+  ``Sliding window'' admitted up to $2N$ & Interval refill behaves as a
+    fixed window & Atomic sliding-log Lua script \\
+  One client received many budgets in production & Behind Cloudflare the
+    socket address is a changing edge IP & Read \texttt{CF-Connecting-IP}
+    behind a switch that is off by default \\
+  Gateway appeared faster than the origin & Cold TLS handshakes on direct
+    calls versus a warm gateway connection & Persistent connections on both
+    sides \\
+  Testcontainers failed to start & Docker Desktop rejected the bundled
+    Docker API version & API version pinned in
+    \texttt{docker-java.properties} \\
+  Requests worked in \texttt{curl} but not the browser & CORS preflight
+    and the browser's native prompt on HTTP~401 & CORS corrected; 401
+    entry point without a challenge \\
+  Wrong path forwarded to the origin & Path-stripping filter ran after
+    route resolution & Filter reordered; later replaced by the custom
+    controller \\
+  Test lab reported $-100\%$ deviation & Only 2xx responses were counted as
+    admitted & Every non-429 response counted as admitted \\
+  \bottomrule
+\end{tabularx}
+\caption{Technical challenges and resolutions.}
+\label{tab:challenges}
+\end{table}
+
+\subsection{Achievement Against Objectives}
+
+Table~\ref{tab:objectives} compares the original objectives with the
+delivered scope.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}p{4.2cm} L@{}}
+  \toprule
+  \textbf{Objective} & \textbf{End-semester status} \\
+  \midrule
+  1. Proxy with enforcement & Implemented; HTTP~429 with accurate
+    \texttt{Retry-After} \\
+  2. Two algorithms & Token bucket and sliding window, both Redis-backed \\
+  3. Enforcement accuracy & Met: $\delta = 0\%$ across two instances and on
+    the live deployment \\
+  4. Self-service portal & Signup, login, registration, policy edits, key
+    rotation and five dashboard views \\
+  5. Overhead and logging & Log completeness met; latency met locally,
+    deployed p95 pending \\
+  6. Failure behaviour and safe proxying & Fail-open and fail-closed tested;
+    SSRF validation implemented \\
+  7. Continuous delivery & CI on every push; automatic Render deployment;
+    staging and image publishing not implemented \\
+  Stretch goals & Request replay and a live algorithm comparison not
+    implemented \\
+  \bottomrule
+\end{tabularx}
+\caption{Original objectives and final scope.}
+\label{tab:objectives}
+\end{table}
+
+\subsection{Threats to Validity}
+
+\begin{enumerate}
+  \item \textbf{Test setting:} the automated two-instance test runs both
+    limiter instances in one process against one Redis server. A load test
+    against two deployed instances, with requests counted at the origin,
+    would provide stronger evidence.
+  \item \textbf{Latency measurement:} the overhead figure is a mean over 20
+    local requests to one origin, not a p95 on the deployed system.
+    Free-tier cold starts and network variation affect deployed latency.
+  \item \textbf{Single client identity:} accuracy was measured for one
+    client. Fairness between many concurrent clients was not quantified.
+  \item \textbf{Logging loss:} completeness was measured under concurrency
+    with a clean shutdown; loss caused by a process crash was not tested.
+  \item \textbf{Availability and usability:} uptime over a fixed period and
+    a usability study with external developers have not been reported.
+\end{enumerate}
+
+\subsection{Artifact and Experiment Registry}
+
+Table~\ref{tab:registry} lists the primary artifacts behind this report.
+Java paths are abbreviated; \path{...} stands for
+\path{com/gateway/api_gateway}.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}p{3.6cm} L@{}}
+  \toprule
+  \textbf{Evidence} & \textbf{Repository path (relative to \texttt{codebase/})} \\
+  \midrule
+  Proxy controller & \path{src/main/java/.../gateway/GatewayController.java} \\
+  Rate limiter & \path{src/main/java/.../gateway/RateLimiter.java} \\
+  Route cache & \path{src/main/java/.../gateway/RouteCache.java} \\
+  Redis configuration & \path{src/main/java/.../RedisConfig.java} \\
+  SSRF validation & \path{src/main/java/.../service/UrlValidationService.java} \\
+  Security configuration & \path{src/main/java/.../config/SecurityConfig.java} \\
+  Accuracy and failure tests & \path{src/test/java/.../RateLimitConcurrencyTest.java} \\
+  Log completeness test & \path{src/test/java/.../service/LogCompletenessIntegrationTest.java} \\
+  Log filter tests & \path{src/test/java/.../repository/RequestLogRepositoryFilterTest.java} \\
+  Dashboard & \path{src/main/resources/static/index.html} \\
+  Container build & \path{Dockerfile}, \path{docker-compose.yml} \\
+  CI workflow & \path{../.github/workflows/ci.yml} \\
+  Weekly journals & \path{../Journals/} \\
+  \bottomrule
+\end{tabularx}
+\caption{Primary artifacts used in this report.}
+\label{tab:registry}
+\end{table}
+
+The project repository is
+\url{https://github.com/bytewithpalak/API-Gateway-Project}.
+
+% ===== CHAPTER 4: CONCLUSION =====
+
+\chapter{Conclusion}
+
+\section{Summary of Work}
+
+The project delivered API Gateway, a deployed, self-service rate-limiting
+reverse proxy that protects an existing API without modifying it. A
+developer can register an API, choose between the token-bucket and
+sliding-window algorithms, and receive a gateway URL and API key; clients
+over budget receive HTTP~429 with an accurate \texttt{Retry-After}.
+Counters are held in Redis and updated atomically, so the limit holds
+across gateway instances. Every outcome is logged asynchronously to
+PostgreSQL and summarised on a responsive dashboard with traffic charts, a
+filterable request log, a load-testing lab and a system health page. The
+system validates targets against SSRF, has an explicit and tested Redis
+failure policy, is tested in CI against real Redis and PostgreSQL, and runs
+as a single Docker container on Render.
+
+\section{Key Findings}
+
+\begin{itemize}
+  \item With one atomic Redis operation per decision, two independent
+    instances admitted exactly 20 of 400 concurrent requests for a limit of
+    20 under both algorithms ($\delta = 0\%$, target $\pm 2\%$), and the
+    live deployment also showed 0\% deviation.
+  \item Asynchronous logging persisted 2{,}000 of 2{,}000 concurrent writes,
+    and the gateway added about 26.5\,ms in a local benchmark against a
+    50\,ms budget.
+  \item Library behaviour can silently change the algorithm: Bucket4j's
+    interval refill behaves as a fixed window, and Bucket4j keeps the
+    configuration a bucket was created with.
+  \item Deployment details affect correctness and measurement: behind a CDN
+    the socket address does not identify the client, and comparing cold
+    and warm connections initially made the gateway look 760\,ms faster
+    than the origin.
+\end{itemize}
+
+\section{Future Work and Recommendations}
+
+The evaluation should be completed with a load test against two deployed
+instances, reporting p95 overhead, sustained throughput per instance count
+and uptime over a fixed period, together with the planned usability study
+with five to ten developers. The management plane should be hardened by
+restricting fail-policy changes to administrators and storing the setting
+in shared storage, rate-limiting login attempts with the gateway's own
+limiter, storing API keys hashed, and checking the address the proxy
+actually connects to in order to close the DNS-rebinding gap. Per-key
+budgets could complement per-IP budgets. The delivery pipeline should gate
+deployment on a passing CI build, publish versioned container images, add
+a staging environment and adopt versioned schema migrations. Streaming
+request and response bodies, alerting on Redis outages and latency
+regressions, and broader authorisation tests would further prepare the
+system for production use.
+
+\section{Final Remarks}
+
+API Gateway shows that the hard part of rate limiting is not the formula
+but keeping it correct when many requests arrive at once on more than one
+server, and when the system runs behind real infrastructure such as a CDN.
+Building on mature components (Spring Boot, Redis, Bucket4j and PostgreSQL)
+let the team concentrate on that correctness, on testing it against real
+services and on measuring it honestly. The result is a working, deployed
+gateway that a developer can place in front of an API in a few minutes,
+with the remaining measurements and hardening steps clearly identified.
+
+% ===== BIBLIOGRAPHY =====
+
+% Print bibliography with heading in TOC
+\printbibliography[heading=bibintoc]
+
+\end{document}
