@@ -100,6 +100,8 @@
 
 % Left-aligned flexible column for tabularx
 \newcolumntype{L}{>{\raggedright\arraybackslash}X}
+% Left-aligned fixed-width column (avoids stretched word gaps)
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
 
 % Screenshot with a framed placeholder when the image is not yet present
 \newcommand{\screenshot}[2]{%
@@ -276,37 +278,35 @@ Spring Boot application, so that the system ships as one container
 publishing, request replay and a live side-by-side algorithm comparison
 were planned but are future work, not completed functionality.
 
-% ===== CHAPTER 2: METHODOLOGY & DESIGN =====
+\section{Team and Work Distribution}
+\label{sec:team}
 
-\chapter{Methodology and Design}
-
-\section{System Architecture}
-
-API Gateway has a \emph{control plane}, through which developers register
-APIs and read analytics, and a \emph{data plane}, which handles every
-proxied request using only the cached route, the API key and the shared
-counters in Redis. Figure~\ref{fig:highlevel} shows both planes. The work
-was delivered in weekly iterations by four parallel workstreams
-(Table~\ref{tab:workstreams}), each recorded in a weekly journal.
+The project was carried out by a team of four over weekly iterations. Each
+member owned one workstream, from design through to its tests, and
+recorded progress in a weekly journal. Table~\ref{tab:workstreams} lists
+the workstreams and their principal deliverables; they correspond broadly
+to the four modules described in Section~\ref{sec:implementation}, and
+Section~\ref{sec:evolution} describes how the design changed across the
+iterations.
 
 \begin{table}[!htbp]
 \centering
 \small
-\begin{tabularx}{\textwidth}{@{}p{3.7cm} p{4.4cm} L@{}}
+\begin{tabularx}{\textwidth}{@{}P{3.6cm} P{4.2cm} L@{}}
   \toprule
   \textbf{Member} & \textbf{Workstream} & \textbf{Principal deliverables} \\
   \midrule
-  Palak Mahajan (1024030755) & Gateway and distributed rate limiting &
+  Palak Mahajan\newline(1024030755) & Gateway and distributed rate limiting &
     Reverse proxy, Redis-backed token bucket and sliding window,
     concurrency and fail-open tests, Cloudflare client-IP fix, readable
     URLs \\
-  Aayush Kumar Singh (1024030758) & Persistence, authentication and
+  Aayush Kumar Singh\newline(1024030758) & Persistence, authentication and
     registration & JWT authentication, data model, API registration, SSRF
     validation, asynchronous logging, log filters and completeness metric \\
-  Sarthak Jagota (1024030753) & Analytics and dashboard & Analytics API,
+  Sarthak Jagota\newline(1024030753) & Analytics and dashboard & Analytics API,
     dashboard, CORS and 401 handling, Test lab and System page, live
     accuracy verification \\
-  Dushyant Choudhary (1024030737) & Build, testing and delivery & Docker
+  Dushyant Choudhary\newline(1024030737) & Build, testing and delivery & Docker
     and Docker Compose environment, Testcontainers setup, GitHub Actions
     CI, deployment verification \\
   \bottomrule
@@ -315,6 +315,32 @@ was delivered in weekly iterations by four parallel workstreams
 journals.}
 \label{tab:workstreams}
 \end{table}
+
+% ===== CHAPTER 2: METHODOLOGY & DESIGN =====
+
+\chapter{Methodology and Design}
+
+\section{System Architecture}
+
+API Gateway is deployed as a single Spring Boot service with two external
+data stores: Redis, which holds the rate-limit counters, and PostgreSQL,
+which holds users, registered APIs, policies and request logs. Inside the
+service the work is split into two planes. The \emph{control plane} serves
+developers: signup and login with a JWT, registration of APIs and their
+policies, key rotation and the analytics dashboard. The \emph{data plane}
+handles every proxied request to \texttt{/g/\{name\}/**}; it needs only the
+cached route, the \texttt{X-API-Key} header and the shared counters in
+Redis, and it reads PostgreSQL only when a route is not in the cache.
+Request outcomes are written back to PostgreSQL asynchronously, so logging
+does not delay the response.
+
+Because no counter state is kept in the gateway's memory, several gateway
+instances can serve the same APIs and still enforce one budget per client.
+The rest of this section describes the design in increasing detail: the
+two planes (Figure~\ref{fig:highlevel}), the deployed components, the use
+cases, the main classes, the lifecycle of one request and the technical
+stack.
+
 
 \subsection{High-Level Design}
 
@@ -453,6 +479,7 @@ Compose build and run the system; GitHub Actions provides CI; Render hosts
 the deployment behind Cloudflare; and UptimeRobot monitors availability.
 
 \section{Implementation Details}
+\label{sec:implementation}
 
 \subsection{Module 1: Gateway and Distributed Rate Limiting}
 
@@ -724,7 +751,7 @@ requirements to the delivered system.
 \begin{table}[!htbp]
 \centering
 \small
-\begin{tabularx}{\textwidth}{@{}p{1.9cm} L@{}}
+\begin{tabularx}{\textwidth}{@{}P{1.9cm} L@{}}
   \toprule
   \textbf{Iteration} & \textbf{Principal changes (from the weekly journals)} \\
   \midrule
@@ -755,7 +782,7 @@ requirements to the delivered system.
 \begin{table}[!htbp]
 \centering
 \small
-\begin{tabularx}{\textwidth}{@{}p{3.6cm} L@{}}
+\begin{tabularx}{\textwidth}{@{}P{3.6cm} L@{}}
   \toprule
   \textbf{Requirement} & \textbf{Implementation and verification} \\
   \midrule
@@ -800,7 +827,7 @@ it. Table~\ref{tab:endpoints} lists the HTTP interface.
 \begin{table}[!htbp]
 \centering
 \small
-\begin{tabularx}{\textwidth}{@{}l p{5.2cm} l L@{}}
+\begin{tabularx}{\textwidth}{@{}l P{5.2cm} l L@{}}
   \toprule
   \textbf{Method} & \textbf{Path} & \textbf{Auth} & \textbf{Purpose} \\
   \midrule
@@ -851,7 +878,7 @@ mobile layout at 390\,px (right).}
 \begin{table}[!htbp]
 \centering
 \small
-\begin{tabularx}{\textwidth}{@{}p{2.2cm} p{4.6cm} L@{}}
+\begin{tabularx}{\textwidth}{@{}P{2.2cm} P{4.6cm} L@{}}
   \toprule
   \textbf{Screen} & \textbf{Endpoints used} & \textbf{Function} \\
   \midrule
@@ -921,7 +948,7 @@ environment variables (Table~\ref{tab:config}).
 \begin{table}[!htbp]
 \centering
 \small
-\begin{tabularx}{\textwidth}{@{}p{4.2cm} L@{}}
+\begin{tabularx}{\textwidth}{@{}P{4.2cm} L@{}}
   \toprule
   \textbf{Variable} & \textbf{Purpose (default)} \\
   \midrule
@@ -1072,7 +1099,7 @@ Table~\ref{tab:entry} lists the main entry points.
 \begin{table}[!htbp]
 \centering
 \small
-\begin{tabularx}{\textwidth}{@{}p{4.2cm} L@{}}
+\begin{tabularx}{\textwidth}{@{}P{4.2cm} L@{}}
   \toprule
   \textbf{Operation} & \textbf{Command} \\
   \midrule
@@ -1110,7 +1137,7 @@ scope.
 \begin{table}[!htbp]
 \centering
 \small
-\begin{tabularx}{\textwidth}{@{}p{4.4cm} L@{}}
+\begin{tabularx}{\textwidth}{@{}P{4.4cm} L@{}}
   \toprule
   \textbf{Test} & \textbf{Evidence / result} \\
   \midrule
@@ -1167,7 +1194,7 @@ once per algorithm with a one-hour window so that no refill occurs.}
 \begin{table}[!htbp]
 \centering
 \small
-\begin{tabularx}{\textwidth}{@{}p{5.4cm} L p{2.0cm}@{}}
+\begin{tabularx}{\textwidth}{@{}P{5.4cm} L P{2.0cm}@{}}
   \toprule
   \textbf{Test} & \textbf{What it verifies} & \textbf{Result} \\
   \midrule
@@ -1384,7 +1411,7 @@ targets set in the proposal.
 \begin{table}[!htbp]
 \centering
 \small
-\begin{tabularx}{\textwidth}{@{}p{4.3cm} p{2.5cm} L@{}}
+\begin{tabularx}{\textwidth}{@{}P{4.3cm} P{2.5cm} L@{}}
   \toprule
   \textbf{Metric} & \textbf{Target} & \textbf{Achieved} \\
   \midrule
@@ -1436,7 +1463,7 @@ used in the first ``sliding window'' attempt was replaced.
 \begin{table}[!htbp]
 \centering
 \small
-\begin{tabularx}{\textwidth}{@{}p{3.1cm} L L@{}}
+\begin{tabularx}{\textwidth}{@{}P{3.1cm} L L@{}}
   \toprule
   \textbf{Aspect} & \textbf{Token bucket} & \textbf{Sliding window (log)} \\
   \midrule
@@ -1500,7 +1527,7 @@ place and the residual risk.
 \begin{table}[!htbp]
 \centering
 \small
-\begin{tabularx}{\textwidth}{@{}p{3.0cm} L L@{}}
+\begin{tabularx}{\textwidth}{@{}P{3.0cm} L L@{}}
   \toprule
   \textbf{Threat} & \textbf{Mitigation} & \textbf{Residual risk} \\
   \midrule
@@ -1535,7 +1562,7 @@ real behaviour rather than trusting its configuration.
 \begin{table}[!htbp]
 \centering
 \small
-\begin{tabularx}{\textwidth}{@{}p{3.1cm} L L@{}}
+\begin{tabularx}{\textwidth}{@{}P{3.1cm} L L@{}}
   \toprule
   \textbf{Challenge} & \textbf{Root cause} & \textbf{Resolution} \\
   \midrule
@@ -1575,7 +1602,7 @@ delivered scope.
 \begin{table}[!htbp]
 \centering
 \small
-\begin{tabularx}{\textwidth}{@{}p{4.2cm} L@{}}
+\begin{tabularx}{\textwidth}{@{}P{4.2cm} L@{}}
   \toprule
   \textbf{Objective} & \textbf{End-semester status} \\
   \midrule
@@ -1627,7 +1654,7 @@ Java paths are abbreviated; \path{...} stands for
 \begin{table}[!htbp]
 \centering
 \small
-\begin{tabularx}{\textwidth}{@{}p{3.6cm} L@{}}
+\begin{tabularx}{\textwidth}{@{}P{3.6cm} L@{}}
   \toprule
   \textbf{Evidence} & \textbf{Repository path (relative to \texttt{codebase/})} \\
   \midrule
