@@ -289,7 +289,7 @@ counters in Redis. Figure~\ref{fig:highlevel} shows both planes. The work
 was delivered in weekly iterations by four parallel workstreams
 (Table~\ref{tab:workstreams}), each recorded in a weekly journal.
 
-\begin{table}[htbp]
+\begin{table}[!htbp]
 \centering
 \small
 \begin{tabularx}{\textwidth}{@{}p{3.7cm} p{4.4cm} L@{}}
@@ -318,7 +318,7 @@ journals.}
 
 \subsection{High-Level Design}
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 \centering
 \begin{tikzpicture}[node distance=0.55cm]
   % Control plane
@@ -376,7 +376,7 @@ stores. The proxy path (left) and the management path (right) share the
 service but not their authorisation: the first uses the API key, the second
 a JWT.
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=\textwidth]{figures/architecture.png}
 \caption{System architecture and request path. The dashed frame is the
@@ -393,7 +393,7 @@ program that calls a registered API through its gateway URL. It never logs
 in and is identified only by its IP address, and its single use case is
 extended by the HTTP~429 response when its budget is exhausted.
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=0.86\textwidth]{figures/use-case.png}
 \caption{Use case diagram.}
@@ -412,7 +412,7 @@ the two paths: the gateway reads routes from it, and
 rotation so that the change applies immediately on that instance
 (Figure~\ref{fig:classes}).
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=\textwidth]{figures/class-diagram.png}
 \caption{Class diagram of the main classes. Dashed arrows show
@@ -427,7 +427,7 @@ Figure~\ref{fig:lifecycle} traces a single request. Requests for unknown
 APIs or with an invalid key are rejected before any rate-limit state is
 touched, so they cannot consume a legitimate client's budget.
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=0.62\textwidth]{figures/activity-diagram.png}
 \caption{Activity diagram for one gateway request. Requests rejected at the
@@ -553,7 +553,7 @@ traffic without limits, preserving availability; \emph{fail-closed} rejects
 it with a five-second \texttt{Retry-After}, preserving protection. The
 policy can be switched from the dashboard's System page.
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 \centering
 \begin{tikzpicture}
   \node[box, text width=2.4cm, minimum height=1.2cm] (in) at (0,0)
@@ -612,7 +612,7 @@ change without touching ownership data. The request log refers to an API
 by identifier only, keeping inserts cheap, and its composite index on
 \texttt{(api\_id, timestamp)} matches every dashboard query.
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=\textwidth]{figures/er-diagram.png}
 \caption{Entity-relationship diagram. The dashed line is a logical
@@ -636,7 +636,7 @@ user's API returns HTTP~404 rather than 403, so identifiers are not
 revealed. Figure~\ref{fig:login} shows the account screens through which a
 developer obtains a token.
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 \centering
 \screenshot{figures/signup.png}{0.485\textwidth}\hfill
 \screenshot{figures/login.png}{0.485\textwidth}
@@ -721,7 +721,7 @@ ships as one container with one URL. Table~\ref{tab:iterations} summarises
 how the system evolved, and Table~\ref{tab:trace} traces the major
 requirements to the delivered system.
 
-\begin{table}[htbp]
+\begin{table}[!htbp]
 \centering
 \small
 \begin{tabularx}{\textwidth}{@{}p{1.9cm} L@{}}
@@ -752,7 +752,7 @@ requirements to the delivered system.
 \label{tab:iterations}
 \end{table}
 
-\begin{table}[htbp]
+\begin{table}[!htbp]
 \centering
 \small
 \begin{tabularx}{\textwidth}{@{}p{3.6cm} L@{}}
@@ -797,7 +797,7 @@ allows any origin, because authentication uses a bearer header rather than
 cookies, and exposes \texttt{Retry-After} so that browser clients can read
 it. Table~\ref{tab:endpoints} lists the HTTP interface.
 
-\begin{table}[htbp]
+\begin{table}[!htbp]
 \centering
 \small
 \begin{tabularx}{\textwidth}{@{}l p{5.2cm} l L@{}}
@@ -839,7 +839,7 @@ Figure~\ref{fig:landing} shows the public landing page, and
 Table~\ref{tab:screens} lists the authenticated screens and the endpoints
 each one reads.
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 \centering
 \screenshot{figures/landing-desktop.png}{0.69\textwidth}\hfill
 \screenshot{figures/landing-mobile.png}{0.215\textwidth}
@@ -848,7 +848,7 @@ mobile layout at 390\,px (right).}
 \label{fig:landing}
 \end{figure}
 
-\begin{table}[htbp]
+\begin{table}[!htbp]
 \centering
 \small
 \begin{tabularx}{\textwidth}{@{}p{2.2cm} p{4.6cm} L@{}}
@@ -918,7 +918,7 @@ parent, Bucket4j~8.19.0, Jedis~5.2.0, JJWT~0.12.5 and Testcontainers~1.20.4.
 The build targets Java~17. Runtime behaviour is configured entirely through
 environment variables (Table~\ref{tab:config}).
 
-\begin{table}[htbp]
+\begin{table}[!htbp]
 \centering
 \small
 \begin{tabularx}{\textwidth}{@{}p{4.2cm} L@{}}
@@ -958,7 +958,7 @@ integration test fails. The schema is managed by Hibernate
 (\texttt{ddl-auto=update}); versioned migrations are listed as future
 work.
 
-\begin{table}[htbp]
+\begin{table}[!htbp]
 \centering
 \small
 \begin{tabularx}{\textwidth}{@{}l r r L@{}}
@@ -988,7 +988,7 @@ work.
 \label{tab:codebase}
 \end{table}
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 \centering
 \begin{tikzpicture}
 \begin{axis}[
@@ -1029,7 +1029,7 @@ Render redeploys the container automatically when commits reach the main
 branch, and UptimeRobot checks the site periodically, which also prevents
 the free-tier instance from sleeping (Figure~\ref{fig:delivery}).
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 \centering
 \begin{tikzpicture}[
   stage/.style={box, minimum width=2.9cm, minimum height=1.05cm},
@@ -1069,7 +1069,7 @@ docker compose up --build
 
 Table~\ref{tab:entry} lists the main entry points.
 
-\begin{table}[htbp]
+\begin{table}[!htbp]
 \centering
 \small
 \begin{tabularx}{\textwidth}{@{}p{4.2cm} L@{}}
@@ -1107,7 +1107,7 @@ browser origin, and the Test lab on the live deployment.
 Table~\ref{tab:evidence} summarises the verification evidence and its
 scope.
 
-\begin{table}[htbp]
+\begin{table}[!htbp]
 \centering
 \small
 \begin{tabularx}{\textwidth}{@{}p{4.4cm} L@{}}
@@ -1145,7 +1145,7 @@ refill occurs. The two accuracy tests pass if the admitted count is within
 one request of $N$; in both runs exactly 20 were admitted.
 Figure~\ref{fig:testpipeline} shows the pipeline of this experiment.
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 \centering
 \begin{tikzpicture}[node distance=0.42cm,
   step/.style={box, text width=2.25cm, minimum height=1.55cm}]
@@ -1164,7 +1164,7 @@ once per algorithm with a one-hour window so that no refill occurs.}
 \label{fig:testpipeline}
 \end{figure}
 
-\begin{table}[htbp]
+\begin{table}[!htbp]
 \centering
 \small
 \begin{tabularx}{\textwidth}{@{}p{5.4cm} L p{2.0cm}@{}}
@@ -1220,7 +1220,7 @@ $N$ requests ($\delta = 0\%$). For contrast, the fourth bar shows the
 expected result of two independent local counters, which would each grant
 the full budget.
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 \centering
 \begin{tikzpicture}
 \begin{axis}[
@@ -1262,7 +1262,7 @@ shares of the requests sent. In every case the admitted share equals the
 configured budget divided by the number of requests, and every remaining
 request was rejected (HTTP~429 when sent through the gateway).
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 \centering
 \begin{tikzpicture}
 \begin{axis}[
@@ -1318,7 +1318,7 @@ Because the refill rate is 0.25 tokens per second, the first rejected
 client is told to retry after four seconds rather than after the whole
 window.
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 \centering
 \begin{tikzpicture}
 \begin{axis}[
@@ -1381,7 +1381,7 @@ latency for every request and reports p50 and p95 on the System page.
 Table~\ref{tab:performance} compares the measured results with the
 targets set in the proposal.
 
-\begin{table}[htbp]
+\begin{table}[!htbp]
 \centering
 \small
 \begin{tabularx}{\textwidth}{@{}p{4.3cm} p{2.5cm} L@{}}
@@ -1433,7 +1433,7 @@ stricter at window boundaries at the cost of storing up to $N$ timestamps
 per client. Figure~\ref{fig:boundary} illustrates why the fixed window
 used in the first ``sliding window'' attempt was replaced.
 
-\begin{table}[htbp]
+\begin{table}[!htbp]
 \centering
 \small
 \begin{tabularx}{\textwidth}{@{}p{3.1cm} L L@{}}
@@ -1459,7 +1459,7 @@ used in the first ``sliding window'' attempt was replaced.
 \label{tab:algcompare}
 \end{table}
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 \centering
 \begin{tikzpicture}[
   font=\small,
@@ -1497,7 +1497,7 @@ most $N$ in any interval of length $W$.}
 Table~\ref{tab:security} summarises the main threats, the mitigations in
 place and the residual risk.
 
-\begin{table}[htbp]
+\begin{table}[!htbp]
 \centering
 \small
 \begin{tabularx}{\textwidth}{@{}p{3.0cm} L L@{}}
@@ -1532,7 +1532,7 @@ Table~\ref{tab:challenges} summarises the main technical problems found
 during development. Several were discovered only by testing the system's
 real behaviour rather than trusting its configuration.
 
-\begin{table}[htbp]
+\begin{table}[!htbp]
 \centering
 \small
 \begin{tabularx}{\textwidth}{@{}p{3.1cm} L L@{}}
@@ -1572,7 +1572,7 @@ real behaviour rather than trusting its configuration.
 Table~\ref{tab:objectives} compares the original objectives with the
 delivered scope.
 
-\begin{table}[htbp]
+\begin{table}[!htbp]
 \centering
 \small
 \begin{tabularx}{\textwidth}{@{}p{4.2cm} L@{}}
@@ -1624,7 +1624,7 @@ Table~\ref{tab:registry} lists the primary artifacts behind this report.
 Java paths are abbreviated; \path{...} stands for
 \path{com/gateway/api_gateway}.
 
-\begin{table}[htbp]
+\begin{table}[!htbp]
 \centering
 \small
 \begin{tabularx}{\textwidth}{@{}p{3.6cm} L@{}}
